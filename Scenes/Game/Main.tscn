@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c4ulnwcm30ma0" path="res://Scenes/Player/Player.tscn" id="1_1wrua"]
 [ext_resource type="Script" uid="uid://brsge5wt05vsk" path="res://Scripts/Main.gd" id="1_cyew3"]
 [ext_resource type="Texture2D" uid="uid://xe3fksacylxp" path="res://icon.svg" id="2_dfwoq"]
+[ext_resource type="PackedScene" uid="uid://bujvjc08wsukp" path="res://Scenes/Enemies/Snowman.tscn" id="4_y4a8c"]
 
 [node name="Main" type="Node2D" unique_id=1810134142]
 script = ExtResource("1_cyew3")
@@ -15,3 +16,7 @@ offset_bottom = 128.0
 texture = ExtResource("2_dfwoq")
 
 [node name="Player" parent="." unique_id=620098553 instance=ExtResource("1_1wrua")]
+
+[node name="Snowman" parent="." unique_id=1909129238 node_paths=PackedStringArray("Target") instance=ExtResource("4_y4a8c")]
+position = Vector2(106, 89)
+Target = NodePath("../Player")

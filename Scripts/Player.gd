@@ -14,7 +14,7 @@ class_name Player
 @export var ThrowCooldown : float = 0.4
 @export var ThrowDistance : float = 12.0
 
-var Health : float = 100.01
+var Health : float = 100.0
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
 var ThrowTimer : float = 0.0
 

@@ -22,4 +22,4 @@ func SetUp(ThrowDirection: Vector2) -> void:
 	Direction = ThrowDirection.normalized()
 
 func BodyEntered(Body: Node2D) -> void:
-	queue_free()
+	Body.queue_free()
