@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
+signal HealthChanged(NewHealth)
+
 @export_category("Movement")
 @export var MovementSpeed : float = 120.0
 @export var Acceleration : float = 800.0
@@ -13,6 +15,9 @@ class_name Player
 @export var SnowballScene : PackedScene
 @export var ThrowCooldown : float = 0.4
 @export var ThrowDistance : float = 12.0
+
+@export_category("CombatStats")
+@export var SnowballDamage := 50.0
 
 var Health : float = 100.0
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
@@ -54,6 +59,7 @@ func ThrowSnowball() -> void:
 		return
 	
 	var SnowballInstance := SnowballScene.instantiate() as Snowball
+	SnowballInstance.Damage = SnowballDamage
 	
 	if SnowballInstance == null:
 		return
@@ -63,4 +69,14 @@ func ThrowSnowball() -> void:
 	SnowballInstance.global_position += global_position + AimDirection * ThrowDistance
 	SnowballInstance.SetUp(AimDirection)
 	ThrowTimer = ThrowCooldown
+
+func TakeDamage(DamageToTake : float) -> void:
+	Health -= DamageToTake
+	HealthChanged.emit(Health)
+	if Health > 0.0:
+		return
+	Die()
+
+func Die() -> void:
+	queue_free()
 	

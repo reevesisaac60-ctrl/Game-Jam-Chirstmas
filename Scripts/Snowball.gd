@@ -7,6 +7,7 @@ class_name Snowball
 
 var Direction : Vector2 = Vector2.ZERO
 var LifetimeTimer : float = 0.0
+var Damage : float = 0.0
 
 func _ready() -> void:
 	body_entered.connect(BodyEntered)
@@ -22,4 +23,5 @@ func SetUp(ThrowDirection: Vector2) -> void:
 	Direction = ThrowDirection.normalized()
 
 func BodyEntered(Body: Node2D) -> void:
-	Body.queue_free()
+	Body.TakeDamage(Damage)
+	queue_free()
