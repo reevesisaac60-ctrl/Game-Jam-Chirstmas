@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Snowman
 
 @export_category("Movement")
-@export var MovementSpeed : float = 120.0
+@export var MovementSpeed : float = 40.0
 @export var Acceleration : float = 800.0
 @export var Friction : float = 1000.0
 
