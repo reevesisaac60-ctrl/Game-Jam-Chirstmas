@@ -1,19 +1,23 @@
 [gd_scene format=3 uid="uid://c4ulnwcm30ma0"]
 
 [ext_resource type="Script" uid="uid://ct6ymrbrv6wfd" path="res://Scripts/Player.gd" id="1_ft8w5"]
-[ext_resource type="Texture2D" uid="uid://xe3fksacylxp" path="res://icon.svg" id="1_s0eop"]
+[ext_resource type="Texture2D" uid="uid://dforeidyutbyj" path="res://Assets/Elf_Sprite.png" id="2_ft8w5"]
+[ext_resource type="PackedScene" uid="uid://bi27cq3d0o2tq" path="res://Scenes/Player/Snowball.tscn" id="2_h54ih"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
-size = Vector2(22, 22)
+size = Vector2(13, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=620098553]
+collision_layer = 2
 script = ExtResource("1_ft8w5")
+SnowballScene = ExtResource("2_h54ih")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1637728485]
-scale = Vector2(0.1875, 0.1875)
-texture = ExtResource("1_s0eop")
+texture = ExtResource("2_ft8w5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525282294]
+position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_dwon2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1624454408]
+zoom = Vector2(1.55, 1.55)
