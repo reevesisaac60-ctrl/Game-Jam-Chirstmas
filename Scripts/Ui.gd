@@ -1,15 +1,11 @@
-extends Node2D
+extends CanvasLayer
+class_name UI
 
-@onready var wave_label = $WaveLabel
-@onready var MainScene = owner
-
-@export var TargetObject : CharacterBody2D
+@onready var WaveLabel = $WaveLabel
+@onready var MainScene = owner.owner
 
 func _ready():
 	MainScene.WaveChanged.connect(UpdateWaveLabel)
 
 func UpdateWaveLabel(NewWave : int):
-	wave_label.text = "Wave: %d" % [NewWave]
-
-func _physics_process(_Delta):
-	global_position = TargetObject.global_position
+	WaveLabel.text = "Wave: %d" % [NewWave]
