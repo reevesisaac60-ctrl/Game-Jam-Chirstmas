@@ -9,7 +9,7 @@ class_name Player
 @export_category("Health")
 @export var MaxHealth : float = 100.0
 
-var Health : float = 100.0
+var Health : float = 100.01
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
 
 func _ready() -> void:
