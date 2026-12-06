@@ -3,8 +3,9 @@ class_name SnowBall
 
 @export var Speed : float = 300.0
 @export var Lifetime : float = 2.0
+@export var KnockbackForce : float = 100.0
 
-var Direction: Vector2 = Vector2.ZERO
+var Direction : Vector2 = Vector2.ZERO
 var Damage : float = 10.0
 var LifetimeTimer : float = 0.0
 
@@ -26,6 +27,6 @@ func SetUp(ThrowDir: Vector2, ThrowDamage: float) -> void:
 
 func BodyEntered(Body: Node2D) -> void:
 	if Body.has_method("TakeDamage"):
-		Body.TakeDamage(Damage)
+		Body.TakeDamage(Damage, Direction * KnockbackForce)
 	
 	queue_free()

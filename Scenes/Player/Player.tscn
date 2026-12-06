@@ -7,7 +7,7 @@
 radius = 6.0
 height = 20.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1283456407]
+[node name="Player" type="CharacterBody2D" unique_id=1283456407 groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 

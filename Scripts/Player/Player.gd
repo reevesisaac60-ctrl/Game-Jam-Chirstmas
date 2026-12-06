@@ -6,6 +6,10 @@ class_name Player
 @export var Acceleration : float = 600.0
 @export var Friction : float = 800.0
 
+@export_category("Health")
+@export var MaxHealth : float = 100.0
+@export var DamageInvulnerability : float = 0.5
+
 @export_category("Combat")
 @export var SnowBallScene : PackedScene = preload("res://Scenes/Projectiles/SnowBall.tscn")
 @export var ThrowCooldown : float = 0.4
@@ -17,15 +21,23 @@ class_name Player
 @export var SquashAmount : float = 0.08
 @export var JuiceSpeed : float = 10.0
 
+@export_category("Damage Effects")
+@export var HitFlashDuration : float = 0.2
+
 @onready var Sprite : Sprite2D = $Sprite2D
 @onready var Camera : Camera2D = $Camera2D
 
+var Health : float = 100.0
+var IsDead : bool = false
+var InvulnerabilityTimer : float = 0.0
 var ThrowTimer : float = 0.0
+var HitFlashTimer : float = 0.0
 var MovementVelocity : Vector2 = Vector2.ZERO
 var RecoilVelocity : Vector2 = Vector2.ZERO
 var OriginalScale : Vector2
 
 func _ready() -> void:
+	Health = MaxHealth
 	OriginalScale = Sprite.scale
 	Camera.position_smoothing_enabled = true
 	Camera.position_smoothing_speed = 5.0
@@ -34,6 +46,8 @@ func _physics_process(delta: float) -> void:
 	HandleMovement(delta)
 	HandleThrowing(delta)
 	HandleJuice(delta)
+	HandleHitFlash(delta)
+	InvulnerabilityTimer = maxf(InvulnerabilityTimer - delta, 0.0)
 
 func HandleMovement(delta: float) -> void:
 	var Direction := Input.get_vector("MoveLeft", "MoveRight", "MoveUp", "MoveDown")
@@ -46,6 +60,33 @@ func HandleMovement(delta: float) -> void:
 	RecoilVelocity = RecoilVelocity.move_toward(Vector2.ZERO, Friction * delta)
 	velocity = MovementVelocity + RecoilVelocity
 	move_and_slide()
+
+func TakeDamage(Damage: float) -> void:
+	if IsDead or InvulnerabilityTimer > 0.0:
+		return
+
+	Health = maxf(Health - Damage, 0.0)
+	InvulnerabilityTimer = DamageInvulnerability
+	HitFlashTimer = HitFlashDuration
+	Sprite.self_modulate = Color(1.0, 0.25, 0.25)
+
+	print("Player Health: ", Health)
+
+	if Health <= 0.0:
+		Die()
+
+func Die() -> void:
+	if IsDead:
+		return
+
+	IsDead = true
+	velocity = Vector2.ZERO
+	MovementVelocity = Vector2.ZERO
+	RecoilVelocity = Vector2.ZERO
+
+	set_physics_process(false)
+
+	print("Player died!")
 
 func HandleThrowing(delta: float) -> void:
 	ThrowTimer = maxf(ThrowTimer - delta, 0.0)
@@ -81,3 +122,12 @@ func HandleJuice(delta: float) -> void:
 	TargetScale.x *= 1.0 + SpeedRatio * SquashAmount
 	TargetScale.y *= 1.0 - SpeedRatio * SquashAmount
 	Sprite.scale = Sprite.scale.lerp(TargetScale, JuiceSpeed * delta)
+
+func HandleHitFlash(delta: float) -> void:
+	if HitFlashTimer <= 0.0:
+		return
+
+	HitFlashTimer = maxf(HitFlashTimer - delta, 0.0)
+
+	if HitFlashTimer <= 0.0:
+		Sprite.self_modulate = Color.WHITE
