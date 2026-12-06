@@ -8,7 +8,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
 size = Vector2(13, 16)
 
-[node name="Player" type="CharacterBody2D" unique_id=620098553]
+[node name="Player" type="CharacterBody2D" unique_id=620098553 groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 SnowballScene = ExtResource("2_h54ih")

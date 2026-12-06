@@ -10,24 +10,30 @@ class_name Snowman
 @export var MaxHealth : float = 100.0
 
 var Health := 100.0
-@export var Target : CharacterBody2D
+var Target : CharacterBody2D
 
-var TargetDirection : Vector2
+var TargetDirection : Vector2 = Vector2.ZERO
 var MovementVelocity : Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	Health = MaxHealth
-	
+	FindPlayer()
+
 func _physics_process(Delta) -> void:
-	if not Target:
-		return
-	if not Target.is_in_group("Player"):
-		Target = null
-		return
-	TargetDirection = global_position.direction_to(Target.global_position)
-	print(TargetDirection)
-	HandleMovement(Delta)
+	if not is_instance_valid(Target):
+		FindPlayer()
 	
+	TargetDirection = global_position.direction_to(Target.global_position)
+	HandleMovement(Delta)
+
+func FindPlayer() -> void:
+	var PlayerNode := get_tree().get_first_node_in_group("Player")
+	
+	if PlayerNode is CharacterBody2D:
+		Target = PlayerNode
+	else:
+		Target = null
+
 func HandleMovement(Delta) -> void:
 	var Direction : Vector2 = TargetDirection
 	
