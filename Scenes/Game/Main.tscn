@@ -5,10 +5,11 @@
 
 [node name="Main" type="Node2D" unique_id=1810134142]
 
-[node name="Player" parent="." unique_id=620098553 instance=ExtResource("1_1wrua")]
-
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=149131987]
-position = Vector2(66, 18)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1021411304]
+offset_left = -187.0
+offset_top = -117.0
+offset_right = 128.0
+offset_bottom = 128.0
 texture = ExtResource("2_dfwoq")
-polygon = PackedVector2Array(-310.5, 5, 178.5, -59, 424.735, 110.037, -242.09601, 107.375, -494.98602, 55.466003)
-uv = PackedVector2Array(-310.5, 5, 178.5, -59, 424.735, 110.037, -242.09601, 107.375, -494.98602, 55.466003)
+
+[node name="Player" parent="." unique_id=620098553 instance=ExtResource("1_1wrua")]
