@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://bujvjc08wsukp"]
-
-[ext_resource type="PackedScene" uid="uid://dgf7m82gb5pg6" path="res://Scenes/Enemies/BaseEnemy.tscn" id="1_st5w6"]
-[ext_resource type="Resource" uid="uid://doify1ckd67dv" path="res://Resources/Enemies/Snowman.tres" id="2_1bngb"]
-
-[node name="BaseEnemy" unique_id=187966232 instance=ExtResource("1_st5w6")]
-Data = ExtResource("2_1bngb")
