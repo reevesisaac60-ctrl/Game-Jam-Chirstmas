@@ -1,23 +1,35 @@
 [gd_scene format=3 uid="uid://c4ulnwcm30ma0"]
 
 [ext_resource type="Script" uid="uid://ct6ymrbrv6wfd" path="res://Scripts/Player.gd" id="1_ft8w5"]
-[ext_resource type="Texture2D" uid="uid://dforeidyutbyj" path="res://Assets/Elf_Sprite.png" id="2_ft8w5"]
 [ext_resource type="PackedScene" uid="uid://bi27cq3d0o2tq" path="res://Scenes/Player/Snowball.tscn" id="2_h54ih"]
+[ext_resource type="Texture2D" uid="uid://dt7pkdlssdkow" path="res://Assets/Player1.png" id="3_ude3g"]
 [ext_resource type="Script" uid="uid://cpvu0qe6ahoo8" path="res://Scripts/UI.gd" id="4_ude3g"]
+[ext_resource type="Texture2D" uid="uid://wtjetpbdji27" path="res://Assets/Player2.png" id="5_jmcll"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
-size = Vector2(13, 16)
+size = Vector2(11, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ude3g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ude3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jmcll")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 2.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=620098553 groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 SnowballScene = ExtResource("2_h54ih")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1637728485]
-texture = ExtResource("2_ft8w5")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525282294]
-position = Vector2(-0.5, 0)
+position = Vector2(-1.5, 2)
 shape = SubResource("RectangleShape2D_dwon2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1624454408]
@@ -38,3 +50,8 @@ anchor_bottom = 1.0
 offset_top = -23.0
 offset_right = 40.0
 grow_vertical = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1898882428]
+sprite_frames = SubResource("SpriteFrames_ude3g")
+animation = &"Idle"
+frame_progress = 0.7163107
