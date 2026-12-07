@@ -66,6 +66,7 @@ func HandleMovement(Delta) -> void:
 func TakeDamage(DamageToTake : float) -> void:
 	if IsDead:
 		return
+<<<<<<< HEAD
 	
 	Health -= DamageToTake
 	
@@ -81,6 +82,19 @@ func HandleAttacking(Delta : float) -> void:
 	Target.TakeDamage(Damage)
 	AttackTimer = AttackCooldown
 
+=======
+	Health -= DamageToTake
+	if Health <= 0.0:
+		Die()
+
+func HandleAttacking(Delta : float) -> void:
+	AttackTimer = maxf(AttackTimer - Delta, 0.0)
+	if not IsTargetInAttackArea or AttackTimer > 0.0 or not is_instance_valid(Target):
+		return
+	Target.TakeDamage(Damage)
+	AttackTimer = AttackCooldown
+
+>>>>>>> main
 func _on_attack_area_body_entered(body) -> void:
 	if body.is_in_group("Player"):
 		IsTargetInAttackArea = true

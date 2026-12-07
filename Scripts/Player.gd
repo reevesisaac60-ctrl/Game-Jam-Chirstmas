@@ -81,7 +81,10 @@ func ThrowSnowball() -> void:
 func TakeDamage(DamageToTake : float) -> void:
 	if not Alive:
 		return
+<<<<<<< HEAD
 	
+=======
+>>>>>>> main
 	Health -= DamageToTake
 	HealthChanged.emit(Health)
 	
@@ -93,6 +96,9 @@ func TakeDamage(DamageToTake : float) -> void:
 func Die() -> void:
 	if not Alive:
 		return
+<<<<<<< HEAD
 	
+=======
+>>>>>>> main
 	Alive = false
 	Died.emit()

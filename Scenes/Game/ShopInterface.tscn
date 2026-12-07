@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://byxvkq1qfea5w"]
 
+<<<<<<< HEAD
 [ext_resource type="Script" uid="uid://k3tsuermcn0h" path="res://Scripts/Shop.gd" id="1_x71qy"]
+=======
+[ext_resource type="Script" uid="uid://wwb8u2c5o1ma" path="res://Scripts/Shop.gd" id="1_x71qy"]
+>>>>>>> main
 [ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="2_font"]
 
 [node name="ShopInterface" type="Control" unique_id=2046623759]
