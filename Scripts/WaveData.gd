@@ -1,6 +1,5 @@
 extends Node
 
-
 # // All These Constants Change Over Waves \\ #
 
 const CrankBase : float = 1.18
