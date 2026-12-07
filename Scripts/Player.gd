@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 signal HealthChanged(NewHealth)
+signal Died
 
 @export_category("Movement")
 @export var MovementSpeed : float = 120.0
@@ -20,10 +21,12 @@ signal HealthChanged(NewHealth)
 @export var SnowballDamage := 10.0
 
 @onready var UINode = $UI
+@onready var SpriteNode = $AnimatedSprite2D
 
 var Health : float = 100.0
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
 var ThrowTimer : float = 0.0
+var Alive : bool = true
 
 func _ready() -> void:
 	Health = MaxHealth
@@ -34,6 +37,9 @@ func _physics_process(Delta: float) -> void:
 
 func HandleMovement(Delta) -> void:
 	var Direction = Input.get_vector("MoveLeft", "MoveRight", "MoveUp", "MoveDown")
+	
+	if Direction.x != 0.0:
+		SpriteNode.flip_h = Direction.x < 0.0
 	
 	if Direction != Vector2.ZERO:
 		MovementVelocity = MovementVelocity.move_toward(Direction * MovementSpeed, Acceleration * Delta)
@@ -47,7 +53,7 @@ func HandleMovement(Delta) -> void:
 func HandleThrowing(Delta: float) -> void:
 	ThrowTimer = maxf(ThrowTimer - Delta, 0.0)
 	
-	if Input.is_action_just_pressed("ThrowSnowball") and ThrowTimer <= 0.0:
+	if Input.is_action_pressed("ThrowSnowball") and ThrowTimer <= 0.0:
 		ThrowSnowball()
 
 func ThrowSnowball() -> void:
@@ -61,24 +67,32 @@ func ThrowSnowball() -> void:
 		return
 	
 	var SnowballInstance := SnowballScene.instantiate() as Snowball
-	SnowballInstance.Damage = SnowballDamage
 	
 	if SnowballInstance == null:
 		return
 	
+	SnowballInstance.Damage = SnowballDamage
 	get_tree().current_scene.add_child(SnowballInstance)
 	
-	SnowballInstance.global_position += global_position + AimDirection * ThrowDistance
+	SnowballInstance.global_position = global_position + AimDirection * ThrowDistance
 	SnowballInstance.SetUp(AimDirection)
 	ThrowTimer = ThrowCooldown
 
 func TakeDamage(DamageToTake : float) -> void:
+	if not Alive:
+		return
+	
 	Health -= DamageToTake
 	HealthChanged.emit(Health)
+	
 	if Health > 0.0:
 		return
+	
 	Die()
 
 func Die() -> void:
-	queue_free()
+	if not Alive:
+		return
 	
+	Alive = false
+	Died.emit()
