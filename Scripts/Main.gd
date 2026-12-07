@@ -7,7 +7,6 @@ signal WaveChanged(NewWave)
 @export var Wave : int 
 
 @onready var EnemySpawn = $EnemySpawn
-@onready var PlayerNode = $Player
 
 var SnowmanScene : PackedScene = preload("res://Scenes/Enemies/Snowman.tscn")
 var SpawningFinished : bool 
@@ -16,7 +15,6 @@ func _ready() -> void:
 	ChangeWave(1)
 
 func ChangeWave(NewWave : int) -> void:
-	PlayerNode.UINode.ShopInterface.Open()
 	Wave = NewWave
 	WaveChanged.emit(NewWave)
 	SpawnWave()

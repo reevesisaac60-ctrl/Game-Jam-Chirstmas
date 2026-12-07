@@ -19,8 +19,6 @@ signal HealthChanged(NewHealth)
 @export_category("CombatStats")
 @export var SnowballDamage := 10.0
 
-@onready var UINode = $UI
-
 var Health : float = 100.0
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
 var ThrowTimer : float = 0.0
