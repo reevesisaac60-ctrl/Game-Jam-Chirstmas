@@ -15,10 +15,6 @@ run/main_scene="uid://qrnxqu5it04c"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
-
-WaveData="*uid://daaifwv81luhh"
-
 [display]
 
 window/size/mode=3
@@ -37,8 +33,6 @@ enabled=PackedStringArray("res://addons/godot_git/plugin.cfg")
 [global_group]
 
 Player=""
-Main=""
-Enemies=""
 
 [input]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c7tmjx8ao3mm2"]
 
-[ext_resource type="Script" uid="uid://dbhyw5i0iyqfq" path="res://Scripts/enemy_spawn.gd" id="1_rjvd3"]
+[ext_resource type="Script" uid="uid://dbhyw5i0iyqfq" path="res://Scripts/EnemySpawn.gd" id="1_rjvd3"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_g4v7s"]
 size = Vector2(20, 20)

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ct6ymrbrv6wfd" path="res://Scripts/Player.gd" id="1_ft8w5"]
 [ext_resource type="Texture2D" uid="uid://dforeidyutbyj" path="res://Assets/Elf_Sprite.png" id="2_ft8w5"]
 [ext_resource type="PackedScene" uid="uid://bi27cq3d0o2tq" path="res://Scenes/Player/Snowball.tscn" id="2_h54ih"]
-[ext_resource type="Script" uid="uid://cpvu0qe6ahoo8" path="res://Scripts/Ui.gd" id="4_ude3g"]
+[ext_resource type="Script" uid="uid://cpvu0qe6ahoo8" path="res://Scripts/UI.gd" id="4_ude3g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
 size = Vector2(13, 16)
@@ -12,7 +12,6 @@ size = Vector2(13, 16)
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 SnowballScene = ExtResource("2_h54ih")
-SnowballDamage = 50.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1637728485]
 texture = ExtResource("2_ft8w5")
@@ -31,3 +30,11 @@ script = ExtResource("4_ude3g")
 [node name="WaveLabel" type="Label" parent="UI" unique_id=2134338398]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="HealthLabel" type="Label" parent="UI" unique_id=569254378]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
