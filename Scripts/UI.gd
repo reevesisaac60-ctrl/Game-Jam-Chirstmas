@@ -4,6 +4,7 @@ class_name UI
 @onready var WaveLabel = $WaveLabel
 @onready var MainScene = owner.owner
 @onready var HealthLabel = $HealthLabel
+@onready var ShopInterface = $ShopInterface
 
 var PlayerNode
 

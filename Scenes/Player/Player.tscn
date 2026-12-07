@@ -2,28 +2,24 @@
 
 [ext_resource type="Script" uid="uid://ct6ymrbrv6wfd" path="res://Scripts/Player.gd" id="1_ft8w5"]
 [ext_resource type="PackedScene" uid="uid://bi27cq3d0o2tq" path="res://Scenes/Player/Snowball.tscn" id="2_h54ih"]
-[ext_resource type="Texture2D" uid="uid://dt7pkdlssdkow" path="res://Assets/Player1.png" id="3_ude3g"]
-[ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="4_4wape"]
 [ext_resource type="Script" uid="uid://cpvu0qe6ahoo8" path="res://Scripts/UI.gd" id="4_ude3g"]
-[ext_resource type="Texture2D" uid="uid://wtjetpbdji27" path="res://Assets/Player2.png" id="5_jmcll"]
+[ext_resource type="PackedScene" uid="uid://byxvkq1qfea5w" path="res://Scenes/Game/ShopInterface.tscn" id="5_jmcll"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
 size = Vector2(11, 16)
 
 [sub_resource type="LabelSettings" id="LabelSettings_t26db"]
-font = ExtResource("4_4wape")
 
 [sub_resource type="LabelSettings" id="LabelSettings_c6dyv"]
-font = ExtResource("4_4wape")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ude3g"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_ude3g")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_jmcll")
+"texture": null
 }],
 "loop": 1,
 "name": &"Idle",
@@ -59,6 +55,8 @@ offset_top = -23.0
 offset_right = 40.0
 grow_vertical = 0
 label_settings = SubResource("LabelSettings_c6dyv")
+
+[node name="ShopInterface" parent="UI" unique_id=2046623759 instance=ExtResource("5_jmcll")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1898882428]
 sprite_frames = SubResource("SpriteFrames_ude3g")
