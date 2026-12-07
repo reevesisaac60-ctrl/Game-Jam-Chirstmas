@@ -15,7 +15,7 @@ func _ready() -> void:
 func _physics_process(Delta: float) -> void:
 	global_position += Direction * Speed * Delta
 	LifetimeTimer += Delta
-	
+
 	if LifetimeTimer >= Lifetime:
 		queue_free()
 
@@ -23,5 +23,6 @@ func SetUp(ThrowDirection: Vector2) -> void:
 	Direction = ThrowDirection.normalized()
 
 func BodyEntered(Body: Node2D) -> void:
-	Body.TakeDamage(Damage)
+	if Body.has_method("TakeDamage"):
+		Body.TakeDamage(Damage)
 	queue_free()
