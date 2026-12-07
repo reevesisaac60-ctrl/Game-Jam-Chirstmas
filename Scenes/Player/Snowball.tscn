@@ -7,6 +7,7 @@
 radius = 4.0
 
 [node name="Snowball" type="Area2D" unique_id=805245066]
+scale = Vector2(0.65, 0.65)
 script = ExtResource("1_ub2nb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=896481702]
