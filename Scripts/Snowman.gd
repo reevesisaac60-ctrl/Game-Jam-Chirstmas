@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name Snowman
 
+# Defining stats
 @export_category("Movement")
 @export var MovementSpeed : float = 40.0
 @export var Acceleration : float = 800.0
@@ -11,6 +12,7 @@ class_name Snowman
 
 @export_category("AttackStats")
 @export var Damage : float = 10.0
+@export var AttackCooldown : float = 0.5
 
 var Health := 100.0
 var Target : CharacterBody2D
@@ -33,6 +35,7 @@ func _physics_process(Delta) -> void:
 	HandleMovement(Delta)
 	HandleAttacking(Delta)
 
+# Establish a node to refer to player
 func FindPlayer() -> void:
 	var PlayerNode := get_tree().get_first_node_in_group("Player")
 	
@@ -51,6 +54,8 @@ func HandleMovement(Delta) -> void:
 	
 	velocity = MovementVelocity
 	move_and_slide()
+
+# Removes DamageToTake from Health 
 func TakeDamage(DamageToTake : float) -> void:
 	Health -= DamageToTake
 	print(Health)
@@ -59,6 +64,7 @@ func TakeDamage(DamageToTake : float) -> void:
 	else:
 		return
 
+# Attacks when Target (player) is in range
 func HandleAttacking(_Delta : float) -> void:
 	if IsTargetInAttackArea and not Attacking:
 		Attacking = true
@@ -66,7 +72,7 @@ func HandleAttacking(_Delta : float) -> void:
 
 func Attack(Body) -> void:
 	Body.TakeDamage(Damage)
-	var Cooldown = get_tree().create_timer(0.5) # Hardcoded 
+	var Cooldown = get_tree().create_timer(AttackCooldown) 
 	await Cooldown.timeout
 	Attacking = false
 	

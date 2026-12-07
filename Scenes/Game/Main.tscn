@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://brsge5wt05vsk" path="res://Scripts/Main.gd" id="1_cyew3"]
 [ext_resource type="Texture2D" uid="uid://xe3fksacylxp" path="res://icon.svg" id="2_dfwoq"]
 [ext_resource type="PackedScene" uid="uid://bujvjc08wsukp" path="res://Scenes/Enemies/Snowman.tscn" id="4_y4a8c"]
+[ext_resource type="Script" uid="uid://cvrdy4tb7g6po" path="res://Scripts/spawn_area.gd" id="5_c6dyv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(743, 418)
 
 [node name="Main" type="Node2D" unique_id=1810134142]
 script = ExtResource("1_cyew3")
@@ -19,3 +23,10 @@ texture = ExtResource("2_dfwoq")
 
 [node name="Snowman" parent="." unique_id=1909129238 instance=ExtResource("4_y4a8c")]
 position = Vector2(106, 89)
+
+[node name="SpawnArea" type="Area2D" parent="." unique_id=15757385]
+script = ExtResource("5_c6dyv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea" unique_id=1162405250]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_g4v7s")

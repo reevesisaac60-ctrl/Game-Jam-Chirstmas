@@ -3,7 +3,7 @@ class_name UI
 
 @onready var WaveLabel = $WaveLabel
 @onready var MainScene = owner.owner
-@onready var health_label = $HealthLabel
+@onready var HealthLabel = $HealthLabel
 
 var PlayerNode 
 
@@ -12,7 +12,11 @@ func _ready() -> void:
 	MainScene.WaveChanged.connect(UpdateWaveLabel)
 	PlayerNode.HealthChanged.connect(UpdateHealthLabel)
 
+# When the Wave is changed, this function changes the text displayed
 func UpdateWaveLabel(NewWave : int) -> void:
 	WaveLabel.text = "Wave: %d" % [NewWave]
+	
+# When Health is changed, this function changes the text displayed
 func UpdateHealthLabel(NewHealth : int) -> void:
-	health_label.text = "Health: %d" % [NewHealth]
+	print(NewHealth)
+	HealthLabel.text = "Health: %d" % [NewHealth]

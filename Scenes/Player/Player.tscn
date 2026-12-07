@@ -12,6 +12,7 @@ size = Vector2(13, 16)
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 SnowballScene = ExtResource("2_h54ih")
+SnowballDamage = 50.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1637728485]
 texture = ExtResource("2_ft8w5")

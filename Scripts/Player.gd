@@ -17,7 +17,7 @@ signal HealthChanged(NewHealth)
 @export var ThrowDistance : float = 12.0
 
 @export_category("CombatStats")
-@export var SnowballDamage := 50.0
+@export var SnowballDamage := 10.0
 
 var Health : float = 100.0
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
