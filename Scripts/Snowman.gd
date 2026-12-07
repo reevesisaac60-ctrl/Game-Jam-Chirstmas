@@ -31,7 +31,8 @@ func _physics_process(Delta) -> void:
 	if not is_instance_valid(Target):
 		FindPlayer()
 	
-	TargetDirection = global_position.direction_to(Target.global_position)
+	if Target:
+		TargetDirection = global_position.direction_to(Target.global_position)
 	HandleMovement(Delta)
 	HandleAttacking(Delta)
 

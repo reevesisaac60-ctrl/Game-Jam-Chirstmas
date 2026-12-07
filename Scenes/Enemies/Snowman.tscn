@@ -9,7 +9,7 @@ size = Vector2(12, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 21.0
 
-[node name="Snowman" type="CharacterBody2D" unique_id=1909129238]
+[node name="Snowman" type="CharacterBody2D" unique_id=1909129238 groups=["Enemies"]]
 script = ExtResource("1_1bngb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1387846470]
