@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Game Jam"
+config/name="Christmas Tower Defense"
 run/main_scene="uid://qrnxqu5it04c"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
 
 [editor]
 

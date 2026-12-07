@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://byxvkq1qfea5w"]
 
-<<<<<<< HEAD
 [node name="ShopInterface" type="Node2D" unique_id=2046623759]
 
 [node name="Button" type="Button" parent="." unique_id=1586504965]
@@ -13,36 +12,9 @@ offset_left = -100.0
 offset_top = -50.0
 offset_right = 100.0
 offset_bottom = 50.0
-=======
-<<<<<<< HEAD
-[ext_resource type="Script" uid="uid://k3tsuermcn0h" path="res://Scripts/Shop.gd" id="1_x71qy"]
-=======
-[ext_resource type="Script" uid="uid://wwb8u2c5o1ma" path="res://Scripts/Shop.gd" id="1_x71qy"]
->>>>>>> main
-[ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="2_font"]
-
-[node name="ShopInterface" type="Control" unique_id=2046623759]
-process_mode = 3
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_x71qy")
 
-[node name="Dim" type="ColorRect" parent="." unique_id=525575984]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
->>>>>>> main
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.24804965, 0.0016538088, 2.3764558e-06, 0.6)
-
-<<<<<<< HEAD
 [node name="Button2" type="Button" parent="." unique_id=909017008]
 anchors_preset = 8
 anchor_left = 0.5
@@ -53,41 +25,5 @@ offset_left = -100.0
 offset_top = -50.0
 offset_right = 100.0
 offset_bottom = 50.0
-=======
-[node name="Center" type="CenterContainer" parent="." unique_id=1059672352]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
->>>>>>> main
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Items" type="VBoxContainer" parent="Center" unique_id=1633360591]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="TitleLabel" type="Label" parent="Center/Items" unique_id=1602705085]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 32
-text = "Shop"
-horizontal_alignment = 1
-
-[node name="Button" type="Button" parent="Center/Items" unique_id=1910174184]
-custom_minimum_size = Vector2(200, 100)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_font")
-text = "Item 1"
-
-[node name="Button2" type="Button" parent="Center/Items" unique_id=135907317]
-custom_minimum_size = Vector2(200, 100)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_font")
-text = "Item 2"
-
-[node name="NextWaveButton" type="Button" parent="Center/Items" unique_id=580720469]
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_font")
-text = "Next Wave"
