@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dt7pkdlssdkow" path="res://Assets/Player1.png" id="3_ude3g"]
 [ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="4_4wape"]
 [ext_resource type="Script" uid="uid://cpvu0qe6ahoo8" path="res://Scripts/UI.gd" id="4_ude3g"]
-[ext_resource type="Texture2D" uid="uid://wtjetpbdji27" path="res://Assets/Player2.png" id="5_jmcll"]
+[ext_resource type="PackedScene" uid="uid://byxvkq1qfea5w" path="res://Scenes/Game/ShopInterface.tscn" id="5_jmcll"]
+[ext_resource type="Texture2D" uid="uid://wtjetpbdji27" path="res://Assets/Player2.png" id="7_t26db"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/GameOver.tscn" id="8_gameover"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
 size = Vector2(11, 16)
@@ -23,7 +25,7 @@ animations = [{
 "texture": ExtResource("3_ude3g")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_jmcll")
+"texture": ExtResource("7_t26db")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -60,7 +62,12 @@ offset_right = 40.0
 grow_vertical = 0
 label_settings = SubResource("LabelSettings_c6dyv")
 
+[node name="ShopInterface" parent="UI" unique_id=2046623759 instance=ExtResource("5_jmcll")]
+
+[node name="GameOver" parent="UI" unique_id=1865787458 instance=ExtResource("8_gameover")]
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1898882428]
 sprite_frames = SubResource("SpriteFrames_ude3g")
 animation = &"Idle"
-frame_progress = 0.4339502
+autoplay = &"Idle"
+frame_progress = 0.29427773
