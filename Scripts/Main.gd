@@ -10,7 +10,7 @@ signal WaveChanged(NewWave)
 @onready var EnemySpawn = $EnemySpawn
 
 var SnowmanScene : PackedScene = preload("res://Scenes/Enemies/Snowman.tscn")
-
+var SpawningFinished : bool 
 func _ready() -> void:
 	EnemySpawn.EnemySpawned.connect(MakeEnemyChild)
 	ChangeWave(1)
@@ -26,6 +26,7 @@ func MakeEnemyChild(PositionX : float, PositionY : float) -> void:
 	add_child(Enemy)
 	Enemy.global_position.x = PositionX
 	Enemy.global_position.y = PositionY
+	Enemy.EnemyKilled.connect(CheckWaveDone)
 
 func SpawnWave() -> void:
 	if Wave == 1:
@@ -33,3 +34,9 @@ func SpawnWave() -> void:
 			EnemySpawn.SpawnEnemy()
 			var EnemySpawnCooldown = get_tree().create_timer(randf_range(0.5, 2.5))
 			await EnemySpawnCooldown.timeout
+			SpawningFinished = true
+
+func CheckWaveDone() -> void:
+	if not get_tree().get_nodes_in_group("Enemies").is_empty():
+		return
+	ChangeWave(Wave + 1)

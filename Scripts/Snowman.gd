@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name Snowman
 
+signal EnemyKilled
 # Defining stats
 @export_category("Movement")
 @export var MovementSpeed : float = 40.0
@@ -61,7 +62,7 @@ func TakeDamage(DamageToTake : float) -> void:
 	Health -= DamageToTake
 	print(Health)
 	if Health <= 0.0:
-		queue_free()
+		Die()
 	else:
 		return
 
@@ -85,3 +86,7 @@ func _on_attack_area_body_entered(body) -> void:
 func _on_attack_area_body_exited(body) -> void:
 	if body.is_in_group("Player"):
 		IsTargetInAttackArea = false
+
+func Die() -> void:
+	EnemyKilled.emit()
+	queue_free()

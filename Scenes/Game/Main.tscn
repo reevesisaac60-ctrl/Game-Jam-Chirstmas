@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://xe3fksacylxp" path="res://icon.svg" id="2_dfwoq"]
 [ext_resource type="PackedScene" uid="uid://bujvjc08wsukp" path="res://Scenes/Enemies/Snowman.tscn" id="4_y4a8c"]
 [ext_resource type="PackedScene" uid="uid://c7tmjx8ao3mm2" path="res://Scenes/Game/EnemySpawn.tscn" id="5_c6dyv"]
+[ext_resource type="Script" path="res://Scripts/enemy_spawn.gd" id="6_5k2w5"]
 
 [node name="Main" type="Node2D" unique_id=1810134142 groups=["Main"]]
 script = ExtResource("1_cyew3")
@@ -17,9 +18,11 @@ offset_bottom = 128.0
 texture = ExtResource("2_dfwoq")
 
 [node name="Player" parent="." unique_id=620098553 instance=ExtResource("1_1wrua")]
+SnowballDamage = 50.0
 
 [node name="Snowman" parent="." unique_id=1909129238 instance=ExtResource("4_y4a8c")]
 position = Vector2(106, 89)
 
 [node name="EnemySpawn" parent="." unique_id=96600285 instance=ExtResource("5_c6dyv")]
 position = Vector2(-200, -200)
+script = ExtResource("6_5k2w5")

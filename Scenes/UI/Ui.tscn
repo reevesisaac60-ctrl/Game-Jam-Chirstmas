@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crbcnjkasp2b"]
 
 [ext_resource type="Script" uid="uid://cpvu0qe6ahoo8" path="res://Scripts/UI.gd" id="1_vmxoy"]
+[ext_resource type="PackedScene" uid="uid://byxvkq1qfea5w" path="res://Scenes/Game/ShopInterface.tscn" id="2_rjm2b"]
 
 [node name="UI" type="Node2D" unique_id=2116271987]
 script = ExtResource("1_vmxoy")
@@ -19,3 +20,5 @@ grow_vertical = 0
 [node name="HealthLabel" type="Label" parent="." unique_id=938233023]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="ShopInterface" parent="." unique_id=2046623759 instance=ExtResource("2_rjm2b")]
