@@ -3,7 +3,6 @@ class_name Main
 
 signal WaveChanged(NewWave)
 
-
 @export_category("Progression")
 @export var Wave : int 
 
@@ -14,8 +13,7 @@ var SpawningFinished : bool
 func _ready() -> void:
 	EnemySpawn.EnemySpawned.connect(MakeEnemyChild)
 	ChangeWave(1)
-	
-	
+
 func ChangeWave(NewWave : int) -> void:
 	Wave = NewWave
 	WaveChanged.emit(NewWave)
