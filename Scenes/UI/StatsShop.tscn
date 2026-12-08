@@ -90,7 +90,14 @@ text = "Cost:"
 layout_mode = 2
 text = "Cost:"
 
+[node name="ExitButton" type="Button" parent="." unique_id=1259826558]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Exit"
+
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/SpeedButton" to="." method="_on_speed_button_pressed"]
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/MaxHealthButton" to="." method="_on_max_health_button_pressed"]
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/HealthRegenButton" to="." method="_on_health_regen_button_pressed"]
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/ArmourButton" to="." method="_on_armour_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

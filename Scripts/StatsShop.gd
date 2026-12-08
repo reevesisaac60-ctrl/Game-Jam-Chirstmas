@@ -1,15 +1,16 @@
 extends Control
 
 # I will make all functions return void once I am done btw
-@onready var SpeedLabel = $Background/Center/VBoxContainer/SpeedLabel
-@onready var MaxHealthLabel = $Background/Center/VBoxContainer/MaxHealthLabel
-@onready var HealthRegenLabel = $Background/Center/VBoxContainer/HealthRegenLabel
-@onready var ArmourLabel = $Background/Center/VBoxContainer/ArmourLabel
+@onready var SpeedLabel = $Background/Center/HBoxContainer/Names/SpeedLabel
+@onready var MaxHealthLabel = $Background/Center/HBoxContainer/Names/MaxHealthLabel
+@onready var HealthRegenLabel = $Background/Center/HBoxContainer/Names/HealthRegenLabel
+@onready var ArmourLabel = $Background/Center/HBoxContainer/Names/ArmourLabel
 
-@onready var SpeedButton = $Background/Center/HBoxContainer/VBoxContainer2/SpeedLabel
-@onready var MaxHealthButton = $Background/Center/HBoxContainer/VBoxContainer2/MaxHealthButton
-@onready var HealthRegenButton = $Background/Center/HBoxContainer/VBoxContainer2/HealthRegenButton
-@onready var ArmourButton = $Background/Center/HBoxContainer/VBoxContainer2/ArmourButton
+
+@onready var SpeedButton = $Background/Center/HBoxContainer/Buttons/SpeedLabel
+@onready var MaxHealthButton = $Background/Center/HBoxContainer/Buttons/MaxHealthButton
+@onready var HealthRegenButton = $Background/Center/HBoxContainer/Buttons/HealthRegenButton
+@onready var ArmourButton = $Background/Center/HBoxContainer/Buttons/ArmourButton
 
 @onready var SpeedCostLabel = $Background/Center/HBoxContainer/Costs/SpeedCostLabel
 @onready var MaxHealthCostLabel = $Background/Center/HBoxContainer/Costs/MaxHealthCostLabel
@@ -53,6 +54,8 @@ func CalculateStatCosts():
 	HealthRegenCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, HealthRegenUpgrades)
 	ArmourCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, ArmourUpgrades)
 	DisplayStatCosts()
+	CalculatePlayerStats()
+	DisplayPlayerStats()
 	
 func DisplayStatCosts():
 	SpeedCostLabel.text = "$%d" % SpeedCost
@@ -90,3 +93,13 @@ func CalculatePlayerStats():
 	PlayerNode.HealthRegeneration = 1.0 + (HealthRegenUpgrades * 1.0)
 	PlayerNode.Armour = 0.0 + (ArmourUpgrades * 1.0)
 	PlayerNode.DamageTakenMult = PlayerNode.DamageTakenMultAfterArmourItem * pow(0.95, ArmourUpgrades)
+
+func Open():
+	visible = true
+	
+func Close():
+	visible = false
+
+
+func _on_exit_button_pressed():
+	Close()

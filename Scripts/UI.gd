@@ -5,6 +5,7 @@ class_name UI
 @onready var HealthLabel = $HealthLabel
 @onready var ShopInterface = $ShopInterface
 @onready var GameOverScreen = $GameOver
+@onready var StatsShop = $StatsShop
 
 var MainScene
 var PlayerNode
@@ -15,7 +16,10 @@ func _ready() -> void:
 	HealthLabel.text = "Health: %d" % PlayerNode.MaxHealth
 	MainScene.WaveChanged.connect(UpdateWaveLabel)
 	PlayerNode.HealthChanged.connect(UpdateHealthLabel)
-
+	StatsShop.Close()
+	ShopInterface.StatsShopTriggered.connect(StatsShop.Open)
+	
+	
 func UpdateWaveLabel(NewWave : int) -> void:
 	WaveLabel.text = "Wave: %d  Crank: x%.1f" % [NewWave, WaveData.GetCrank(NewWave)]
 
