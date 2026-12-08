@@ -11,11 +11,28 @@ extends Control
 @onready var HealthRegenButton = $Background/Center/HBoxContainer/VBoxContainer2/HealthRegenButton
 @onready var ArmourButton = $Background/Center/HBoxContainer/VBoxContainer2/ArmourButton
 
+@onready var SpeedCostLabel = $Background/Center/HBoxContainer/Costs/SpeedCostLabel
+@onready var MaxHealthCostLabel = $Background/Center/HBoxContainer/Costs/MaxHealthCostLabel
+@onready var HealthRegenCostLabel = $Background/Center/HBoxContainer/Costs/HealthRegenCostLabel
+@onready var ArmourCostLabel = $Background/Center/HBoxContainer/Costs/ArmourCostLabel
+
 # Stores how many times each stat has been upgraded
 var SpeedUpgrades : int
 var MaxHealthUpgrades : int
 var HealthRegenUpgrades : int
 var ArmourUpgrades : int
+
+# Stores Upgrade Costs
+var SpeedCost : float
+var MaxHealthCost : float
+var HealthRegenCost : float
+var ArmourCost : float
+
+# Stores Base Upgrade Costs
+var GlobalUpgradeBaseCost : float = 100.0
+
+# Stores Upgrade Cost Increments
+var GlobalUpgradeCostIncrement : float = 1.05 # Multiplies Cost by 1.05 for each upgrade player has
 
 var PlayerNode : CharacterBody2D 
 
@@ -29,19 +46,47 @@ func DisplayPlayerStats():
 	HealthRegenLabel.text = "Health Regen: %d" % PlayerNode.HealthRegeneration
 	ArmourLabel.text = "Armour: %d" % PlayerNode.Armour
 
-
+# Calculates how much each stat should cost and calls the display function and also calls function to set Player stats based on number of upgrades
+func CalculateStatCosts():
+	SpeedCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, SpeedUpgrades)
+	MaxHealthCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, MaxHealthUpgrades)
+	HealthRegenCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, HealthRegenUpgrades)
+	ArmourCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, ArmourUpgrades)
+	DisplayStatCosts()
+	
+func DisplayStatCosts():
+	SpeedCostLabel.text = "$%d" % SpeedCost
+	MaxHealthCostLabel.text = "$%d" % MaxHealthCost
+	HealthRegenCostLabel.text = "$%d" % HealthRegenCost
+	ArmourCostLabel.text = "$%d" % ArmourCost
+	
 func _on_speed_button_pressed():
-	HandleButtonPresses("Speed")
+	if PlayerNode.Money >= SpeedCost:
+		PlayerNode.Money -= SpeedCost
+		SpeedUpgrades += 1
+		CalculateStatCosts()
 
 func _on_max_health_button_pressed():
-	HandleButtonPresses("MaxHealth")
+	if PlayerNode.Money >= MaxHealthCost:
+		PlayerNode.Money -= MaxHealthCost
+		MaxHealthUpgrades += 1
+		CalculateStatCosts()
 
 func _on_health_regen_button_pressed():
-	HandleButtonPresses("HealthRegen")
+	if PlayerNode.Money >= HealthRegenCost:
+		PlayerNode.Money -= HealthRegenCost
+		HealthRegenUpgrades += 1
+		CalculateStatCosts()
 
 func _on_armour_button_pressed():
-	HandleButtonPresses("Armour")
+	if PlayerNode.Money >= ArmourCost:
+		PlayerNode.Money -= ArmourCost
+		ArmourUpgrades += 1
+		CalculateStatCosts()
 
-# Check which button is pressed, assign a cost, if PlayerNode.money is more than cost, give the stat
-func HandleButtonPresses(ButtonStatName : String):
-	pass
+func CalculatePlayerStats():
+	PlayerNode.MovementSpeed = 120.0 + (SpeedUpgrades * 10.0)
+	PlayerNode.MaxHealth = 100.0 + (MaxHealthUpgrades * 20.0)
+	PlayerNode.HealthRegeneration = 1.0 + (HealthRegenUpgrades * 1.0)
+	PlayerNode.Armour = 0.0 + (ArmourUpgrades * 1.0)
+	PlayerNode.DamageTakenMult = PlayerNode.DamageTakenMultAfterArmourItem * pow(0.95, ArmourUpgrades)

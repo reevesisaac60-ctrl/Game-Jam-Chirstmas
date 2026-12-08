@@ -30,48 +30,67 @@ offset_bottom = 1080.0
 [node name="HBoxContainer" type="HBoxContainer" parent="Background/Center" unique_id=1509560488]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=415478661]
+[node name="Names" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=415478661]
 layout_mode = 2
 
-[node name="SpeedLabel" type="Label" parent="Background/Center/HBoxContainer/VBoxContainer" unique_id=1337363761]
+[node name="SpeedLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=1337363761]
 layout_mode = 2
 text = "Movement Speed: "
 label_settings = SubResource("LabelSettings_g4v7s")
 
-[node name="MaxHealthLabel" type="Label" parent="Background/Center/HBoxContainer/VBoxContainer" unique_id=598951432]
+[node name="MaxHealthLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=598951432]
 layout_mode = 2
 text = "Max Health: "
 
-[node name="HealthRegenLabel" type="Label" parent="Background/Center/HBoxContainer/VBoxContainer" unique_id=1039122812]
+[node name="HealthRegenLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=1039122812]
 layout_mode = 2
 text = "Health Regen: "
 
-[node name="ArmourLabel" type="Label" parent="Background/Center/HBoxContainer/VBoxContainer" unique_id=571702255]
+[node name="ArmourLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=571702255]
 layout_mode = 2
 text = "Armour: "
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=771234745]
+[node name="Buttons" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=771234745]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 alignment = 1
 
-[node name="SpeedButton" type="Button" parent="Background/Center/HBoxContainer/VBoxContainer2" unique_id=944009920]
+[node name="SpeedButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=944009920]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 
-[node name="MaxHealthButton" type="Button" parent="Background/Center/HBoxContainer/VBoxContainer2" unique_id=473052150]
+[node name="MaxHealthButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=473052150]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 
-[node name="HealthRegenButton" type="Button" parent="Background/Center/HBoxContainer/VBoxContainer2" unique_id=1317058883]
+[node name="HealthRegenButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=1317058883]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 
-[node name="ArmourButton" type="Button" parent="Background/Center/HBoxContainer/VBoxContainer2" unique_id=638486962]
+[node name="ArmourButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=638486962]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 
-[connection signal="pressed" from="Background/Center/HBoxContainer/VBoxContainer2/SpeedButton" to="." method="_on_speed_button_pressed"]
-[connection signal="pressed" from="Background/Center/HBoxContainer/VBoxContainer2/MaxHealthButton" to="." method="_on_max_health_button_pressed"]
-[connection signal="pressed" from="Background/Center/HBoxContainer/VBoxContainer2/HealthRegenButton" to="." method="_on_health_regen_button_pressed"]
-[connection signal="pressed" from="Background/Center/HBoxContainer/VBoxContainer2/ArmourButton" to="." method="_on_armour_button_pressed"]
+[node name="Costs" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=812891969]
+layout_mode = 2
+
+[node name="SpeedCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=1066518010]
+layout_mode = 2
+text = "Cost:"
+
+[node name="MaxHealthCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=895867924]
+layout_mode = 2
+text = "Cost:"
+
+[node name="HealthRegenCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=775246178]
+layout_mode = 2
+text = "Cost:"
+
+[node name="ArmourCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=206613139]
+layout_mode = 2
+text = "Cost:"
+
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/SpeedButton" to="." method="_on_speed_button_pressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/MaxHealthButton" to="." method="_on_max_health_button_pressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/HealthRegenButton" to="." method="_on_health_regen_button_pressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/ArmourButton" to="." method="_on_armour_button_pressed"]

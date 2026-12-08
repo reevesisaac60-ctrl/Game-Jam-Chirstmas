@@ -21,6 +21,11 @@ signal Died
 @export_category("CombatStats")
 @export var SnowballDamage := 10.0
 @export var Armour : float = 0.0
+@export var DamageTakenMultAfterArmourItem : float = 1.00
+@export var DamageTakenMult : float = 1.00
+
+@export_category("Money")
+@export var Money : float = 0.0
 
 @onready var UINode = $UI
 @onready var SpriteNode = $AnimatedSprite2D
