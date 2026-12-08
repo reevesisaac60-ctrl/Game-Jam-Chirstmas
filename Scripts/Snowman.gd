@@ -15,6 +15,9 @@ signal EnemyKilled
 @export var Damage : float = 10.0
 @export var AttackCooldown : float = 0.5
 
+@export_category("DropRewards")
+@export var MoneyDropped : float = 50.0
+
 var Health := 100.0
 var Target : CharacterBody2D
 var IsDead : bool = false
@@ -89,5 +92,5 @@ func _on_attack_area_body_exited(body) -> void:
 func Die() -> void:
 	IsDead = true
 	remove_from_group("Enemies")
-	EnemyKilled.emit()
+	EnemyKilled.emit(50.0)
 	queue_free()

@@ -36,10 +36,13 @@ var GlobalUpgradeBaseCost : float = 100.0
 var GlobalUpgradeCostIncrement : float = 1.05 # Multiplies Cost by 1.05 for each upgrade player has
 
 var PlayerNode : CharacterBody2D 
+var MainScene : Node2D
 
 func _ready():
 	PlayerNode = get_tree().get_first_node_in_group("Player")
+	MainScene = get_tree().get_first_node_in_group("Main")
 	DisplayPlayerStats()
+	CalculateStatCosts()
 	
 func DisplayPlayerStats():
 	SpeedLabel.text = "Movement Speed: %d" % PlayerNode.MovementSpeed
@@ -49,7 +52,9 @@ func DisplayPlayerStats():
 
 # Calculates how much each stat should cost and calls the display function and also calls function to set Player stats based on number of upgrades
 func CalculateStatCosts():
+	MainScene.MoneyChanged.emit(PlayerNode.Money)
 	SpeedCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, SpeedUpgrades)
+	print("speed cost:", SpeedCost)
 	MaxHealthCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, MaxHealthUpgrades)
 	HealthRegenCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, HealthRegenUpgrades)
 	ArmourCost = GlobalUpgradeBaseCost * pow(GlobalUpgradeCostIncrement, ArmourUpgrades)
@@ -97,8 +102,10 @@ func CalculatePlayerStats():
 func Open():
 	visible = true
 	
+	
 func Close():
 	visible = false
+	
 
 
 func _on_exit_button_pressed():

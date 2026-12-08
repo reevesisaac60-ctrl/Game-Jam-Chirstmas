@@ -31,7 +31,10 @@ func GetSpeedMultiplier(Wave : int) -> float:
 	return minf(pow(SpeedBase, WaveIndex(Wave)), MaxSpeedMultiplier)
 
 func GetEnemyCount(Wave : int) -> int:
-	return mini(BaseEnemyCount + EnemiesPerWave * WaveIndex(Wave), MaxEnemyCount)
+	if Wave != 0:
+		return mini(BaseEnemyCount + EnemiesPerWave * WaveIndex(Wave), MaxEnemyCount)
+	else:
+		return 0
 
 func GetSpawnInterval(Wave : int) -> float:
 	return maxf(BaseSpawnInterval * pow(SpawnIntervalDecay, WaveIndex(Wave)), MinSpawnInterval)

@@ -13,10 +13,13 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
 size = Vector2(11, 16)
 
+[sub_resource type="LabelSettings" id="LabelSettings_c6dyv"]
+font = ExtResource("4_4wape")
+
 [sub_resource type="LabelSettings" id="LabelSettings_t26db"]
 font = ExtResource("4_4wape")
 
-[sub_resource type="LabelSettings" id="LabelSettings_c6dyv"]
+[sub_resource type="LabelSettings" id="LabelSettings_825xp"]
 font = ExtResource("4_4wape")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ude3g"]
@@ -49,25 +52,33 @@ limit_enabled = false
 [node name="UI" type="CanvasLayer" parent="." unique_id=633773842]
 script = ExtResource("4_ude3g")
 
-[node name="WaveLabel" type="Label" parent="UI" unique_id=2134338398]
-offset_right = 40.0
-offset_bottom = 23.0
-label_settings = SubResource("LabelSettings_t26db")
-
 [node name="HealthLabel" type="Label" parent="UI" unique_id=569254378]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -23.0
+offset_top = -30.0
 offset_right = 40.0
 grow_vertical = 0
 label_settings = SubResource("LabelSettings_c6dyv")
 
+[node name="WaveLabel" type="Label" parent="UI" unique_id=2134338398]
+offset_right = 40.0
+offset_bottom = 30.0
+label_settings = SubResource("LabelSettings_t26db")
+
 [node name="ShopInterface" parent="UI" unique_id=2046623759 instance=ExtResource("5_jmcll")]
 
-[node name="GameOver" parent="UI" unique_id=1865787458 instance=ExtResource("8_gameover")]
-
 [node name="StatsShop" parent="UI" unique_id=479131479 instance=ExtResource("7_825xp")]
+visible = false
+
+[node name="MoneyLabel" type="Label" parent="UI" unique_id=1752837423]
+offset_top = 1027.0
+offset_right = 53.0
+offset_bottom = 1050.0
+label_settings = SubResource("LabelSettings_825xp")
+metadata/_edit_group_ = true
+
+[node name="GameOver" parent="UI" unique_id=1865787458 instance=ExtResource("8_gameover")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1898882428]
 sprite_frames = SubResource("SpriteFrames_ude3g")

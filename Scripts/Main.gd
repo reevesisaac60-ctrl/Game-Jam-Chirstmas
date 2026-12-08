@@ -3,6 +3,7 @@ class_name Main
 
 signal WaveChanged(NewWave)
 signal WaveCleared(ClearedWave)
+signal MoneyChanged(NewMoney)
 
 @export_category("Progression")
 @export var Wave : int
@@ -20,12 +21,13 @@ func _ready() -> void:
 	EnemySpawn.EnemySpawned.connect(MakeEnemyChild)
 	PlayerNode.Died.connect(OnPlayerDied)
 	PlayerNode.UINode.ShopInterface.NextWaveRequested.connect(OnNextWaveRequested)
-	ChangeWave(1)
+	ChangeWave(0)
 
 func _physics_process(Delta : float) -> void:
 	HandleSpawning(Delta)
 
 func ChangeWave(NewWave : int) -> void:
+	PlayerNode.Health = PlayerNode.MaxHealth
 	Wave = NewWave
 	WaveActive = true
 	EnemiesToSpawn = WaveData.GetEnemyCount(NewWave)
@@ -53,8 +55,9 @@ func MakeEnemyChild(PositionX : float, PositionY : float) -> void:
 	Enemy.global_position.x = PositionX
 	Enemy.global_position.y = PositionY
 	Enemy.EnemyKilled.connect(CheckWaveDone)
+	Enemy.EnemyKilled.connect(EnemyRewards)
 
-func CheckWaveDone() -> void:
+func CheckWaveDone(_MoneyReward : float) -> void:
 	if not WaveActive or EnemiesToSpawn > 0:
 		return
 	
@@ -72,3 +75,7 @@ func OnPlayerDied() -> void:
 	WaveActive = false
 	EnemiesToSpawn = 0
 	PlayerNode.UINode.GameOverScreen.Open(Wave)
+
+func EnemyRewards(MoneyReward : float):
+	PlayerNode.Money += MoneyReward
+	MoneyChanged.emit(PlayerNode.Money)
