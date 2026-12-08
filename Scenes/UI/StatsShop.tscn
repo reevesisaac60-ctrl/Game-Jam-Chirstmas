@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b0h8eubvpkte4"]
+
+[ext_resource type="Script" uid="uid://ch2qojlbhl348" path="res://Scripts/StatsShop.gd" id="1_c1cw8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+
+[node name="StatsShop" type="Control" unique_id=479131479]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_c1cw8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1157256244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1880.0
+offset_bottom = 1040.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.79607844, 1, 1)
+
+[node name="Center" type="CenterContainer" parent="Background" unique_id=870592893]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/Center" unique_id=1509560488]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=415478661]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="Background/Center/HBoxContainer/VBoxContainer" unique_id=1337363761]
+layout_mode = 2
+text = "Movement Speed: "
+label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="MaxHealthLabel" type="Label" parent="Background/Center/HBoxContainer/VBoxContainer" unique_id=598951432]
+layout_mode = 2
+text = "Max Health: "
+
+[node name="HealthRegenLabel" type="Label" parent="Background/Center/HBoxContainer/VBoxContainer" unique_id=1039122812]
+layout_mode = 2
+text = "Health Regen: "
+
+[node name="ArmourLabel" type="Label" parent="Background/Center/HBoxContainer/VBoxContainer" unique_id=571702255]
+layout_mode = 2
+text = "Armour: "
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=771234745]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+alignment = 1
+
+[node name="SpeedButton" type="Button" parent="Background/Center/HBoxContainer/VBoxContainer2" unique_id=944009920]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="MaxHealthButton" type="Button" parent="Background/Center/HBoxContainer/VBoxContainer2" unique_id=473052150]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="HealthRegenButton" type="Button" parent="Background/Center/HBoxContainer/VBoxContainer2" unique_id=1317058883]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="ArmourButton" type="Button" parent="Background/Center/HBoxContainer/VBoxContainer2" unique_id=638486962]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[connection signal="pressed" from="Background/Center/HBoxContainer/VBoxContainer2/SpeedButton" to="." method="_on_speed_button_pressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/VBoxContainer2/MaxHealthButton" to="." method="_on_max_health_button_pressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/VBoxContainer2/HealthRegenButton" to="." method="_on_health_regen_button_pressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/VBoxContainer2/ArmourButton" to="." method="_on_armour_button_pressed"]

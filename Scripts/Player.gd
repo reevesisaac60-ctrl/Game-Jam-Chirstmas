@@ -11,6 +11,7 @@ signal Died
 
 @export_category("Health")
 @export var MaxHealth : float = 100.0
+@export var HealthRegeneration : float = 1.0
 
 @export_category("Combat")
 @export var SnowballScene : PackedScene
@@ -19,6 +20,7 @@ signal Died
 
 @export_category("CombatStats")
 @export var SnowballDamage := 10.0
+@export var Armour : float = 0.0
 
 @onready var UINode = $UI
 @onready var SpriteNode = $AnimatedSprite2D
@@ -27,6 +29,7 @@ var Health : float = 100.0
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
 var ThrowTimer : float = 0.0
 var Alive : bool = true
+var IsHealing : bool = false
 
 func _ready() -> void:
 	Health = MaxHealth
@@ -34,6 +37,7 @@ func _ready() -> void:
 func _physics_process(Delta: float) -> void:
 	HandleMovement(Delta)
 	HandleThrowing(Delta)
+	HandleHealthRegeneration()
 
 func HandleMovement(Delta) -> void:
 	var Direction = Input.get_vector("MoveLeft", "MoveRight", "MoveUp", "MoveDown")
@@ -92,3 +96,15 @@ func Die() -> void:
 		return
 	Alive = false
 	Died.emit()
+
+func HandleHealthRegeneration():
+	if Health < MaxHealth and not IsHealing:
+		IsHealing = true
+		var HealthRegenerationTimer = get_tree().create_timer(1.0)
+		await HealthRegenerationTimer.timeout
+		if Health < MaxHealth - HealthRegeneration:
+			Health += HealthRegeneration
+		else:
+			Health = MaxHealth
+		HealthChanged.emit(Health)
+		IsHealing = false
