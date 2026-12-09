@@ -18,10 +18,14 @@ signal EnemyKilled
 @export_category("DropRewards")
 @export var MoneyDropped : float = 50.0
 
+@export_category("EnemyData")
+@export var Data : EnemyData
+
 var Health := 100.0
 var Target : CharacterBody2D
 var IsDead : bool = false
 var AttackTimer : float = 0.0
+var HasAppliedData : bool = false
 
 var TargetDirection : Vector2 = Vector2.ZERO
 var MovementVelocity : Vector2 = Vector2.ZERO
@@ -29,6 +33,8 @@ var MovementVelocity : Vector2 = Vector2.ZERO
 var IsTargetInAttackArea : bool = false
 
 func _ready() -> void:
+	if Data != null and not HasAppliedData:
+		ApplyEnemyData(Data)
 	Health = MaxHealth
 	FindPlayer()
 
@@ -40,6 +46,19 @@ func _physics_process(Delta) -> void:
 		TargetDirection = global_position.direction_to(Target.global_position)
 	HandleMovement(Delta)
 	HandleAttacking(Delta)
+
+func ApplyEnemyData(EnemyDataResource : EnemyData) -> void:
+	Data = EnemyDataResource
+	MaxHealth = EnemyDataResource.MaxHealth
+	MovementSpeed = EnemyDataResource.MovementSpeed
+	Acceleration = EnemyDataResource.Acceleration
+	Friction = EnemyDataResource.Friction
+	Damage = EnemyDataResource.Damage
+	AttackCooldown = EnemyDataResource.AttackCooldown
+	MoneyDropped = EnemyDataResource.MoneyDropped
+	scale = Vector2(EnemyDataResource.Scale, EnemyDataResource.Scale)
+	Health = MaxHealth
+	HasAppliedData = true
 
 func ApplyWaveScaling(Wave : int) -> void:
 	MaxHealth *= WaveData.GetHealthMultiplier(Wave)
@@ -88,9 +107,8 @@ func _on_attack_area_body_exited(body) -> void:
 	if body.is_in_group("Player"):
 		IsTargetInAttackArea = false
 
-# // The Enemy Is Still In The Group, So We Emit So It Can See The Group As Empty \\ #
 func Die() -> void:
 	IsDead = true
 	remove_from_group("Enemies")
-	EnemyKilled.emit(50.0)
+	EnemyKilled.emit(MoneyDropped)
 	queue_free()

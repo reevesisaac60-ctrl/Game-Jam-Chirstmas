@@ -22,4 +22,4 @@ layer_0/tile_data = PackedInt32Array(-1, 0, 0, -65536, 0, 0, 0, 0, 0, 65535, 0, 
 SnowballDamage = 50.0
 
 [node name="EnemySpawn" parent="." unique_id=96600285 instance=ExtResource("5_c6dyv")]
-position = Vector2(-200, -200)
+position = Vector2(0, 0)

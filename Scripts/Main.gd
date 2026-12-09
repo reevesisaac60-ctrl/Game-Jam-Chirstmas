@@ -38,18 +38,20 @@ func ChangeWave(NewWave : int) -> void:
 func HandleSpawning(Delta : float) -> void:
 	if EnemiesToSpawn <= 0:
 		return
-	
+
 	SpawnCountdown -= Delta
-	
+
 	if SpawnCountdown > 0.0:
 		return
-	
+
 	EnemySpawn.SpawnEnemy()
 	EnemiesToSpawn -= 1
 	SpawnCountdown = randf_range(CurrentSpawnInterval * 0.5, CurrentSpawnInterval * 1.5)
 
 func MakeEnemyChild(PositionX : float, PositionY : float) -> void:
 	var Enemy = SnowmanScene.instantiate()
+	var ChosenData : EnemyData = WaveData.GetEnemyDataForWave(Wave)
+	Enemy.ApplyEnemyData(ChosenData)
 	Enemy.ApplyWaveScaling(Wave)
 	add_child(Enemy)
 	Enemy.global_position.x = PositionX
@@ -60,10 +62,10 @@ func MakeEnemyChild(PositionX : float, PositionY : float) -> void:
 func CheckWaveDone(_MoneyReward : float) -> void:
 	if not WaveActive or EnemiesToSpawn > 0:
 		return
-	
+
 	if not get_tree().get_nodes_in_group("Enemies").is_empty():
 		return
-	
+
 	WaveActive = false
 	WaveCleared.emit(Wave)
 	PlayerNode.UINode.ShopInterface.Open(Wave)

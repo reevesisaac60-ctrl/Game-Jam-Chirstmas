@@ -1,7 +1,5 @@
 extends Node
 
-# // All These Constants Change Over Waves \\ #
-
 const CrankBase : float = 1.18
 const DamageBase : float = 1.12
 const SpeedBase : float = 1.05
@@ -14,6 +12,10 @@ const MaxEnemyCount : int = 80
 const BaseSpawnInterval : float = 1.5
 const SpawnIntervalDecay : float = 0.93
 const MinSpawnInterval : float = 0.15
+
+var SmallSnowmanData : EnemyData = preload("res://Resources/Enemies/SmallSnowman.tres")
+var MediumSnowmanData : EnemyData = preload("res://Resources/Enemies/MediumSnowman.tres")
+var BigSnowmanData : EnemyData = preload("res://Resources/Enemies/BigSnowman.tres")
 
 func WaveIndex(Wave : int) -> int:
 	return maxi(Wave - 1, 0)
@@ -39,4 +41,35 @@ func GetEnemyCount(Wave : int) -> int:
 func GetSpawnInterval(Wave : int) -> float:
 	return maxf(BaseSpawnInterval * pow(SpawnIntervalDecay, WaveIndex(Wave)), MinSpawnInterval)
 
-# // Basic Stuff Affected By The Crank \\ #
+func GetEnemyDataForWave(Wave : int) -> EnemyData:
+	var Index : int = WaveIndex(Wave)
+	var SmallWeight : float = 1.0
+	var MediumWeight : float = 1.0
+	var BigWeight : float = 0.0
+
+	if Index >= 1:
+		SmallWeight = 1.5
+		MediumWeight = 1.0
+		BigWeight = 0.2
+	if Index >= 3:
+		SmallWeight = 1.2
+		MediumWeight = 1.4
+		BigWeight = 0.6
+	if Index >= 6:
+		SmallWeight = 0.8
+		MediumWeight = 1.2
+		BigWeight = 1.2
+	if Index >= 10:
+		SmallWeight = 0.5
+		MediumWeight = 1.0
+		BigWeight = 1.8
+
+	var TotalWeight : float = SmallWeight + MediumWeight + BigWeight
+	var Roll : float = randf() * TotalWeight
+
+	if Roll < SmallWeight:
+		return SmallSnowmanData
+	Roll -= SmallWeight
+	if Roll < MediumWeight:
+		return MediumSnowmanData
+	return BigSnowmanData

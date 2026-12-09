@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/EnemyData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+DisplayName = "SmallSnowman"
+MaxHealth = 40.0
+MovementSpeed = 90.0
+Acceleration = 1000.0
+Friction = 1200.0
+Damage = 5.0
+AttackCooldown = 0.4
+MoneyDropped = 25.0
+Scale = 0.6
