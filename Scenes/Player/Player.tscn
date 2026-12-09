@@ -40,6 +40,7 @@ animations = [{
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 SnowballScene = ExtResource("2_h54ih")
+Money = 10000.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525282294]
 position = Vector2(-1.5, 2)

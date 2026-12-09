@@ -24,5 +24,5 @@ func OnNextWavePressed() -> void:
 	NextWaveRequested.emit()
 
 
-func _on_button_pressed():
+func _on_button_pressed() -> void:
 	StatsShopTriggered.emit()

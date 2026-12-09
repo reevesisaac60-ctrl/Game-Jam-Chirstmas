@@ -20,6 +20,7 @@ signal Died
 
 @export_category("CombatStats")
 @export var SnowballDamage := 10.0
+@export var DamageMult : float = 1.00
 @export var Armour : float = 0.0
 @export var DamageTakenMultAfterArmourItem : float = 1.00
 @export var DamageTakenMult : float = 1.00
@@ -80,7 +81,7 @@ func ThrowSnowball() -> void:
 	if SnowballInstance == null:
 		return
 	
-	SnowballInstance.Damage = SnowballDamage
+	SnowballInstance.Damage = SnowballDamage * DamageMult
 	get_tree().current_scene.add_child(SnowballInstance)
 	
 	SnowballInstance.global_position = global_position + AimDirection * ThrowDistance
@@ -102,7 +103,7 @@ func Die() -> void:
 	Alive = false
 	Died.emit()
 
-func HandleHealthRegeneration():
+func HandleHealthRegeneration() -> void:
 	if Health < MaxHealth and not IsHealing:
 		IsHealing = true
 		var HealthRegenerationTimer = get_tree().create_timer(1.0)

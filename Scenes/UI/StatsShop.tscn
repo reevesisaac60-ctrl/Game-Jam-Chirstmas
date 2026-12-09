@@ -50,6 +50,10 @@ text = "Health Regen: "
 layout_mode = 2
 text = "Armour: "
 
+[node name="DamageMultLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=85376026]
+layout_mode = 2
+text = "Damage Mult: "
+
 [node name="Buttons" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=771234745]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
@@ -68,6 +72,10 @@ custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 
 [node name="ArmourButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=638486962]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="DamageMultButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=1225057563]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 
@@ -90,6 +98,10 @@ text = "Cost:"
 layout_mode = 2
 text = "Cost:"
 
+[node name="DamageMultCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=989917394]
+layout_mode = 2
+text = "Cost:"
+
 [node name="ExitButton" type="Button" parent="." unique_id=1259826558]
 layout_mode = 0
 offset_right = 8.0
@@ -100,4 +112,5 @@ text = "Exit"
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/MaxHealthButton" to="." method="_on_max_health_button_pressed"]
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/HealthRegenButton" to="." method="_on_health_regen_button_pressed"]
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/ArmourButton" to="." method="_on_armour_button_pressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/DamageMultButton" to="." method="_on_damage_mult_button_pressed"]
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

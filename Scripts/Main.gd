@@ -76,6 +76,6 @@ func OnPlayerDied() -> void:
 	EnemiesToSpawn = 0
 	PlayerNode.UINode.GameOverScreen.Open(Wave)
 
-func EnemyRewards(MoneyReward : float):
+func EnemyRewards(MoneyReward : float) -> void:
 	PlayerNode.Money += MoneyReward
 	MoneyChanged.emit(PlayerNode.Money)
