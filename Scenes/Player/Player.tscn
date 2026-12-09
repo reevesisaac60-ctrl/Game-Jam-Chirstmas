@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b0h8eubvpkte4" path="res://Scenes/UI/StatsShop.tscn" id="7_825xp"]
 [ext_resource type="Texture2D" uid="uid://wtjetpbdji27" path="res://Assets/Player2.png" id="7_t26db"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/GameOver.tscn" id="8_gameover"]
+[ext_resource type="PackedScene" uid="uid://b2wwce4w6o0y7" path="res://Scenes/UI/ItemShop.tscn" id="9_0kmp4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
 size = Vector2(11, 16)
@@ -90,6 +91,9 @@ label_settings = SubResource("LabelSettings_825xp")
 metadata/_edit_group_ = true
 
 [node name="GameOver" parent="UI" unique_id=1865787458 instance=ExtResource("8_gameover")]
+
+[node name="ItemShop" parent="UI" unique_id=1823517494 instance=ExtResource("9_0kmp4")]
+visible = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1898882428]
 sprite_frames = SubResource("SpriteFrames_ude3g")

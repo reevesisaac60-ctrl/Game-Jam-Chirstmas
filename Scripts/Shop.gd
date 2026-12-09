@@ -2,6 +2,7 @@ extends Control
 
 signal NextWaveRequested
 signal StatsShopTriggered
+signal ItemShopTriggered
 
 @onready var TitleLabel = $Center/Items/TitleLabel
 @onready var NextWaveButton = $Center/Items/NextWaveButton
@@ -25,3 +26,7 @@ func OnNextWavePressed() -> void:
 
 func _on_button_pressed() -> void:
 	StatsShopTriggered.emit()
+
+
+func _on_button_2_pressed():
+	ItemShopTriggered.emit()

@@ -60,3 +60,4 @@ theme_override_fonts/font = ExtResource("2_font")
 text = "Next Wave"
 
 [connection signal="pressed" from="Center/Items/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Center/Items/Button2" to="." method="_on_button_2_pressed"]

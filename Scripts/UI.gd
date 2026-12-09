@@ -8,6 +8,7 @@ class_name UI
 @onready var StatsShop = $StatsShop
 @onready var MoneyLabel = $MoneyLabel
 @onready var SnowballsLabel = $SnowballsLabel
+@onready var ItemShop = $ItemShop
 
 var MainScene
 var PlayerNode
@@ -21,6 +22,8 @@ func _ready() -> void:
 	MainScene.MoneyChanged.connect(UpdateMoneyLabel)
 	StatsShop.Close()
 	ShopInterface.StatsShopTriggered.connect(StatsShop.Open)
+	ShopInterface.ItemShopTriggered.connect(ItemShop.Open)
+	ItemShop.SetMainScene(MainScene)
 	
 	
 func UpdateWaveLabel(NewWave : int) -> void:

@@ -17,6 +17,7 @@ signal EnemyKilled
 
 @export_category("DropRewards")
 @export var MoneyDropped : float = 50.0
+@export var HonourDropped : float = 1.0
 
 @export_category("EnemyData")
 @export var Data : EnemyData
@@ -56,6 +57,7 @@ func ApplyEnemyData(EnemyDataResource : EnemyData) -> void:
 	Damage = EnemyDataResource.Damage
 	AttackCooldown = EnemyDataResource.AttackCooldown
 	MoneyDropped = EnemyDataResource.MoneyDropped
+	HonourDropped = EnemyDataResource.HonourDropped
 	scale = Vector2(EnemyDataResource.Scale, EnemyDataResource.Scale)
 	Health = MaxHealth
 	HasAppliedData = true
@@ -110,5 +112,5 @@ func _on_attack_area_body_exited(body) -> void:
 func Die() -> void:
 	IsDead = true
 	remove_from_group("Enemies")
-	EnemyKilled.emit(MoneyDropped)
+	EnemyKilled.emit(MoneyDropped, HonourDropped)
 	queue_free()

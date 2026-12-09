@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b2wwce4w6o0y7"]
 
 [ext_resource type="PackedScene" uid="uid://bb0rlrgg5uiim" path="res://Scenes/UI/ShopPanel.tscn" id="1_6yodu"]
+[ext_resource type="Script" uid="uid://dkwam3tgnrpeu" path="res://Scripts/Item_shop.gd" id="1_ill8x"]
 [ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="2_4miyr"]
 [ext_resource type="LabelSettings" uid="uid://bqtnrvhkhdmwg" path="res://Assets/StandardLabelSettings.tres" id="3_3uq11"]
 
@@ -15,6 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ill8x")
 
 [node name="Background" type="ColorRect" parent="." unique_id=870022019]
 layout_mode = 0
@@ -61,3 +63,10 @@ offset_bottom = 1080.0
 layout_mode = 2
 text = "Santa's Honour:"
 label_settings = ExtResource("3_3uq11")
+
+[node name="ExitButton" type="Button" parent="." unique_id=12915852]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 77.0
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

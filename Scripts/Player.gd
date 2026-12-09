@@ -27,8 +27,9 @@ signal Died
 @export var SnowballCapacity : int = 10
 @export var Snowballs : int 
 
-@export_category("Money")
+@export_category("Currency")
 @export var Money : float = 0.0
+@export var Honour : float = 0.0
 
 @onready var UINode = $UI
 @onready var SpriteNode = $AnimatedSprite2D

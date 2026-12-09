@@ -4,6 +4,7 @@ class_name Main
 signal WaveChanged(NewWave)
 signal WaveCleared(ClearedWave)
 signal MoneyChanged(NewMoney)
+signal HonourChanged(NewHonour)
 
 @export_category("Progression")
 @export var Wave : int
@@ -59,7 +60,7 @@ func MakeEnemyChild(PositionX : float, PositionY : float) -> void:
 	Enemy.EnemyKilled.connect(CheckWaveDone)
 	Enemy.EnemyKilled.connect(EnemyRewards)
 
-func CheckWaveDone(_MoneyReward : float) -> void:
+func CheckWaveDone(_MoneyReward : float, _HonourReward : float) -> void:
 	if not WaveActive or EnemiesToSpawn > 0:
 		return
 
@@ -78,6 +79,8 @@ func OnPlayerDied() -> void:
 	EnemiesToSpawn = 0
 	PlayerNode.UINode.GameOverScreen.Open(Wave)
 
-func EnemyRewards(MoneyReward : float) -> void:
+func EnemyRewards(MoneyReward : float, HonourReward : float) -> void:
 	PlayerNode.Money += MoneyReward
 	MoneyChanged.emit(PlayerNode.Money)
+	PlayerNode.Honour += HonourReward
+	HonourChanged.emit(PlayerNode.Honour)

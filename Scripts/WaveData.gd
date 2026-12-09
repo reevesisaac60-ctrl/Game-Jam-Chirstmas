@@ -1,17 +1,17 @@
 extends Node
-
-const CrankBase : float = 1.18
-const DamageBase : float = 1.12
-const SpeedBase : float = 1.05
-const MaxSpeedMultiplier : float = 2.5
+# Increasing scaling will leave old values for reference and chance to revert
+const CrankBase : float = 1.25 #1.18 
+const DamageBase : float = 1.2 #1.12
+const SpeedBase : float = 1.1 #1.05
+const MaxSpeedMultiplier : float = 3.0 #2.5
 
 const BaseEnemyCount : int = 5
 const EnemiesPerWave : int = 3
 const MaxEnemyCount : int = 80
 
-const BaseSpawnInterval : float = 1.5
-const SpawnIntervalDecay : float = 0.93
-const MinSpawnInterval : float = 0.15
+const BaseSpawnInterval : float = 1.0 #1.5
+const SpawnIntervalDecay : float = 0.90 #0.93
+const MinSpawnInterval : float = 0.10 #0.15
 
 var SmallSnowmanData : EnemyData = preload("res://Resources/Enemies/SmallSnowman.tres")
 var MediumSnowmanData : EnemyData = preload("res://Resources/Enemies/MediumSnowman.tres")
