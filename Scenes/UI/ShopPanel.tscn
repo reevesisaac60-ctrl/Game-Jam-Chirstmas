@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bb0rlrgg5uiim"]
+
+[ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="1_stbq3"]
+
+[sub_resource type="Gradient" id="Gradient_lh7e1"]
+colors = PackedColorArray(0.13606378, 0.23709548, 0.2679077, 1, 1, 1, 0.53333336, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_lh7e1")
+width = 120
+height = 120
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("1_stbq3")
+font_size = 12
+
+[node name="ShopPanel" type="Node2D" unique_id=2105971414]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1310019146]
+offset_right = 450.0
+offset_bottom = 600.0
+color = Color(0.11858138, 0.11858138, 0.11858138, 1)
+
+[node name="PurchaseButton" type="Button" parent="." unique_id=811635467]
+offset_left = 175.0
+offset_top = 515.0
+offset_right = 275.0
+offset_bottom = 575.0
+
+[node name="ItemIcon" type="Sprite2D" parent="." unique_id=576303517]
+position = Vector2(225, 120)
+texture = SubResource("GradientTexture2D_g4v7s")
+
+[node name="Label" type="Label" parent="." unique_id=935748169]
+custom_maximum_size = Vector2(450, 250)
+offset_top = 219.0
+offset_right = 450.0
+offset_bottom = 456.0
+text = "Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi pretium tellus duis convallis tempus leo eu aenean sed diam urna tempor pulvinar vivamus fringilla lacus nec metus bibendum egestas iaculis massa nisl malesuada lacinia integer nunc posuere ut hendrerit."
+label_settings = SubResource("LabelSettings_g4v7s")
+autowrap_mode = 3

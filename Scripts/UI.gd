@@ -7,6 +7,7 @@ class_name UI
 @onready var GameOverScreen = $GameOver
 @onready var StatsShop = $StatsShop
 @onready var MoneyLabel = $MoneyLabel
+@onready var SnowballsLabel = $SnowballsLabel
 
 var MainScene
 var PlayerNode
@@ -30,3 +31,6 @@ func UpdateHealthLabel(NewHealth : float) -> void:
 
 func UpdateMoneyLabel(NewMoney : float) -> void:
 	MoneyLabel.text = "Money: %d" % NewMoney
+
+func UpdateSnowballsLabel(NewSnowballs : int, NewSnowballCapacity : int):
+	SnowballsLabel.text = "Snowballs: %d / %d" % [NewSnowballs, NewSnowballCapacity]

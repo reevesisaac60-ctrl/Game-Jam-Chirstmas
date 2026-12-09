@@ -24,6 +24,8 @@ signal Died
 @export var Armour : float = 0.0
 @export var DamageTakenMultAfterArmourItem : float = 1.00
 @export var DamageTakenMult : float = 1.00
+@export var SnowballCapacity : int = 10
+@export var Snowballs : int 
 
 @export_category("Money")
 @export var Money : float = 0.0
@@ -39,11 +41,21 @@ var IsHealing : bool = false
 
 func _ready() -> void:
 	Health = MaxHealth
+	Snowballs = SnowballCapacity
 
+func _unhandled_input(_event) -> void:
+	if Input.is_action_just_pressed("GatherSnow"):
+		if Snowballs <= SnowballCapacity - 5:
+			Snowballs += 5 # Hardcoded
+		elif Snowballs <= SnowballCapacity:
+			Snowballs = SnowballCapacity
+		UINode.UpdateSnowballsLabel(Snowballs, SnowballCapacity)
+	
 func _physics_process(Delta: float) -> void:
 	HandleMovement(Delta)
 	HandleThrowing(Delta)
 	HandleHealthRegeneration()
+
 
 func HandleMovement(Delta) -> void:
 	var Direction = Input.get_vector("MoveLeft", "MoveRight", "MoveUp", "MoveDown")
@@ -63,7 +75,7 @@ func HandleMovement(Delta) -> void:
 func HandleThrowing(Delta: float) -> void:
 	ThrowTimer = maxf(ThrowTimer - Delta, 0.0)
 	
-	if Input.is_action_pressed("ThrowSnowball") and ThrowTimer <= 0.0:
+	if Input.is_action_pressed("ThrowSnowball") and ThrowTimer <= 0.0 and Snowballs > 0:
 		ThrowSnowball()
 
 func ThrowSnowball() -> void:
@@ -76,6 +88,8 @@ func ThrowSnowball() -> void:
 	if AimDirection.is_zero_approx():
 		return
 	
+	Snowballs -= 1
+	UINode.UpdateSnowballsLabel(Snowballs, SnowballCapacity)
 	var SnowballInstance := SnowballScene.instantiate() as Snowball
 	
 	if SnowballInstance == null:
@@ -91,7 +105,7 @@ func ThrowSnowball() -> void:
 func TakeDamage(DamageToTake : float) -> void:
 	if not Alive:
 		return
-	Health -= DamageToTake
+	Health -= DamageToTake * DamageTakenMult
 	HealthChanged.emit(Health)
 	if Health > 0.0:
 		return

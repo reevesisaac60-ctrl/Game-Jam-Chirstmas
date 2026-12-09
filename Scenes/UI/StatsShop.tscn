@@ -1,8 +1,29 @@
 [gd_scene format=3 uid="uid://b0h8eubvpkte4"]
 
 [ext_resource type="Script" uid="uid://ch2qojlbhl348" path="res://Scripts/StatsShop.gd" id="1_c1cw8"]
+[ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="2_ipbfj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("2_ipbfj")
+
+[sub_resource type="LabelSettings" id="LabelSettings_825xp"]
+font = ExtResource("2_ipbfj")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ji083"]
+font = ExtResource("2_ipbfj")
+
+[sub_resource type="LabelSettings" id="LabelSettings_0kmp4"]
+font = ExtResource("2_ipbfj")
+
+[sub_resource type="LabelSettings" id="LabelSettings_i5acl"]
+font = ExtResource("2_ipbfj")
+
+[sub_resource type="LabelSettings" id="LabelSettings_epg6k"]
+font = ExtResource("2_ipbfj")
+
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font = ExtResource("2_ipbfj")
+font_size = 64
 
 [node name="StatsShop" type="Control" unique_id=479131479]
 layout_mode = 3
@@ -20,7 +41,7 @@ offset_right = 1880.0
 offset_bottom = 1040.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0.79607844, 1, 1)
+color = Color(7.70092e-07, 0.32547638, 0.41435203, 1)
 
 [node name="Center" type="CenterContainer" parent="Background" unique_id=870592893]
 layout_mode = 0
@@ -41,18 +62,22 @@ label_settings = SubResource("LabelSettings_g4v7s")
 [node name="MaxHealthLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=598951432]
 layout_mode = 2
 text = "Max Health: "
+label_settings = SubResource("LabelSettings_825xp")
 
 [node name="HealthRegenLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=1039122812]
 layout_mode = 2
 text = "Health Regen: "
+label_settings = SubResource("LabelSettings_ji083")
 
 [node name="ArmourLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=571702255]
 layout_mode = 2
 text = "Armour: "
+label_settings = SubResource("LabelSettings_0kmp4")
 
 [node name="DamageMultLabel" type="Label" parent="Background/Center/HBoxContainer/Names" unique_id=85376026]
 layout_mode = 2
 text = "Damage Mult: "
+label_settings = SubResource("LabelSettings_i5acl")
 
 [node name="Buttons" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=771234745]
 custom_minimum_size = Vector2(16, 16)
@@ -60,23 +85,23 @@ layout_mode = 2
 alignment = 1
 
 [node name="SpeedButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=944009920]
-custom_minimum_size = Vector2(20, 20)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 
 [node name="MaxHealthButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=473052150]
-custom_minimum_size = Vector2(20, 20)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 
 [node name="HealthRegenButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=1317058883]
-custom_minimum_size = Vector2(20, 20)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 
 [node name="ArmourButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=638486962]
-custom_minimum_size = Vector2(20, 20)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 
 [node name="DamageMultButton" type="Button" parent="Background/Center/HBoxContainer/Buttons" unique_id=1225057563]
-custom_minimum_size = Vector2(20, 20)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 
 [node name="Costs" type="VBoxContainer" parent="Background/Center/HBoxContainer" unique_id=812891969]
@@ -85,28 +110,41 @@ layout_mode = 2
 [node name="SpeedCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=1066518010]
 layout_mode = 2
 text = "Cost:"
+label_settings = SubResource("LabelSettings_epg6k")
 
 [node name="MaxHealthCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=895867924]
 layout_mode = 2
 text = "Cost:"
+label_settings = SubResource("LabelSettings_epg6k")
 
 [node name="HealthRegenCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=775246178]
 layout_mode = 2
 text = "Cost:"
+label_settings = SubResource("LabelSettings_epg6k")
 
 [node name="ArmourCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=206613139]
 layout_mode = 2
 text = "Cost:"
+label_settings = SubResource("LabelSettings_epg6k")
 
 [node name="DamageMultCostLabel" type="Label" parent="Background/Center/HBoxContainer/Costs" unique_id=989917394]
 layout_mode = 2
 text = "Cost:"
+label_settings = SubResource("LabelSettings_epg6k")
 
 [node name="ExitButton" type="Button" parent="." unique_id=1259826558]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 164.0
+offset_bottom = 129.0
+
+[node name="ExitLabel" type="Label" parent="ExitButton" unique_id=164111378]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -7.0
+offset_right = 171.0
+offset_bottom = 109.0
 text = "Exit"
+label_settings = SubResource("LabelSettings_yf5fn")
 
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/SpeedButton" to="." method="_on_speed_button_pressed"]
 [connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/MaxHealthButton" to="." method="_on_max_health_button_pressed"]
