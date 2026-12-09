@@ -69,7 +69,10 @@ func GetEnemyDataForWave(Wave : int) -> EnemyData:
 
 	if Roll < SmallWeight:
 		return SmallSnowmanData
+		
 	Roll -= SmallWeight
+	
 	if Roll < MediumWeight:
 		return MediumSnowmanData
+		
 	return BigSnowmanData
