@@ -13,6 +13,8 @@ sources/0 = SubResource("TileSetAtlasSource_ushg2")
 [node name="Main" type="Node2D" unique_id=1810134142 groups=["Main"]]
 script = ExtResource("1_cyew3")
 
+[node name="EnemySpawn" parent="." unique_id=96600285 instance=ExtResource("5_c6dyv")]
+
 [node name="TileMap" type="TileMap" parent="." unique_id=1121201432]
 tile_set = SubResource("TileSet_a7h4y")
 format = 2
@@ -20,6 +22,3 @@ layer_0/tile_data = PackedInt32Array(-1, 0, 0, -65536, 0, 0, 0, 0, 0, 65535, 0, 
 
 [node name="Player" parent="." unique_id=620098553 instance=ExtResource("1_1wrua")]
 SnowballDamage = 50.0
-
-[node name="EnemySpawn" parent="." unique_id=96600285 instance=ExtResource("5_c6dyv")]
-position = Vector2(0, 0)

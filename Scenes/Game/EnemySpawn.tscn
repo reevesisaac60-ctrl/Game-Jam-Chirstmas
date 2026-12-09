@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dbhyw5i0iyqfq" path="res://Scripts/EnemySpawn.gd" id="1_rjvd3"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_g4v7s"]
-size = Vector2(20, 20)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spawn"]
+size = Vector2(400, 300)
 
-[node name="EnemySpawn" type="Node2D" unique_id=96600285]
+[node name="EnemySpawn" type="Area2D"]
 script = ExtResource("1_rjvd3")
+monitoring = false
+monitorable = false
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000021210]
-texture = SubResource("PlaceholderTexture2D_g4v7s")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_spawn")

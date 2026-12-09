@@ -118,9 +118,11 @@ func CalculatePlayerStats() -> void:
 	PlayerNode.DamageMult = 1.00 * (pow(1.1, DamageMultUpgrades))
 
 func Open() -> void:
+	get_tree().paused = false
 	visible = true
 	
 func Close() -> void:
+	get_tree().paused = true
 	visible = false
 
 func _on_exit_button_pressed() -> void:

@@ -12,17 +12,16 @@ func _ready() -> void:
 func Open(ClearedWave : int = 0) -> void:
 	TitleLabel.text = "Wave %d cleared" % ClearedWave
 	visible = true
-	#get_tree().paused = true
+	get_tree().paused = true
 	
 
 func Close() -> void:
 	visible = false
-	#get_tree().paused = false
+	get_tree().paused = false
 
 func OnNextWavePressed() -> void:
 	Close()
 	NextWaveRequested.emit()
-
 
 func _on_button_pressed() -> void:
 	StatsShopTriggered.emit()

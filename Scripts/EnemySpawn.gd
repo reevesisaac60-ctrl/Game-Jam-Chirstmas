@@ -1,26 +1,31 @@
-extends Node2D
+extends Area2D
 
 signal EnemySpawned (PositionX, PositionY)
 
-@export var SpawnAreaSize : Vector2 = Vector2(400.0, 300.0)
-@export var MinDistanceFromOrigin : float = 150.0
+@onready var CollisionShapeNode : CollisionShape2D = $CollisionShape2D
 
 func SpawnEnemy() -> void:
 	var SpawnPosition : Vector2 = GetRandomSpawnPosition()
 	EnemySpawned.emit(SpawnPosition.x, SpawnPosition.y)
 
 func GetRandomSpawnPosition() -> Vector2:
-	var Attempts : int = 0
-	var Candidate : Vector2 = Vector2.ZERO
+	if CollisionShapeNode == null or CollisionShapeNode.shape == null:
+		return global_position
 
-	while Attempts < 20:
-		Candidate = Vector2(
-			randf_range(-SpawnAreaSize.x * 0.5, SpawnAreaSize.x * 0.5),
-			randf_range(-SpawnAreaSize.y * 0.5, SpawnAreaSize.y * 0.5)
-		)
-		if Candidate.length() >= MinDistanceFromOrigin:
-			return Candidate
-		Attempts += 1
+	var ShapeResource : Shape2D = CollisionShapeNode.shape
 
-	var Angle : float = randf() * TAU
-	return Vector2(cos(Angle), sin(Angle)) * MinDistanceFromOrigin
+	if ShapeResource is RectangleShape2D:
+		var RectShape : RectangleShape2D = ShapeResource as RectangleShape2D
+		var HalfSize : Vector2 = RectShape.size * 0.5
+		var LocalOffset : Vector2 = Vector2(randf_range(-HalfSize.x, HalfSize.x), randf_range(-HalfSize.y, HalfSize.y))
+		return CollisionShapeNode.global_position + LocalOffset
+
+	if ShapeResource is CircleShape2D:
+		var CircleShape : CircleShape2D = ShapeResource as CircleShape2D
+		var Radius : float = CircleShape.radius
+		var Angle : float = randf() * TAU
+		var Distance : float = sqrt(randf()) * Radius
+		var LocalOffset : Vector2 = Vector2(cos(Angle), sin(Angle)) * Distance
+		return CollisionShapeNode.global_position + LocalOffset
+
+	return global_position
