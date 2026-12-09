@@ -4,7 +4,7 @@ class_name Snowman
 signal EnemyKilled
 
 @export_category("Movement")
-@export var MovementSpeed : float = 40.0
+@export var MovementSpeed : float = 60.0
 @export var Acceleration : float = 800.0
 @export var Friction : float = 1000.0
 
