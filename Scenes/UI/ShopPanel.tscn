@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bb0rlrgg5uiim"]
 
+[ext_resource type="Script" uid="uid://bfly41wwn7lko" path="res://Scripts/ShopPanel.gd" id="1_lh7e1"]
 [ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="1_stbq3"]
 
 [sub_resource type="Gradient" id="Gradient_lh7e1"]
@@ -15,6 +16,7 @@ font = ExtResource("1_stbq3")
 font_size = 12
 
 [node name="ShopPanel" type="Node2D" unique_id=2105971414]
+script = ExtResource("1_lh7e1")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1310019146]
 offset_right = 450.0

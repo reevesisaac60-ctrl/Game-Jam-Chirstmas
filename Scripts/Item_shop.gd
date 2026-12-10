@@ -7,12 +7,16 @@ extends Control
 
 var MainScene 
 
-var BaseItem : PackedScene = preload("res://Scenes/Game/BaseItem.tscn")
+
 var GreenRobeData : ItemData = preload("res://Resources/ItemData/GreenRobeData.tres")
 var StockingData : ItemData = preload("res://Resources/ItemData/Stocking.tres")
 
+var Items = [GreenRobeData, StockingData]
+
 func _ready():
-	pass
+	AddItemToShop(RollForItemInShop())
+	
+	
 
 func UpdateHonourLabel(NewHonour : float) -> void:
 	HonourLabel.text = "Santa's Honour: %.2f" % NewHonour
@@ -34,17 +38,15 @@ func _on_exit_button_pressed():
 	Close()
 
 func AddItemToShop(ItemDataParam : ItemData):
-	var Item = BaseItem.instantiate()
-	BaseItem.Data = ItemDataParam
 	if ShopPanel.Contents == null:
-		ShopPanel.Contents = Item
-		ShopPanel.add_child(Item)
+		ShopPanel.AddItem(ItemDataParam)
 	elif ShopPanel2.Contents == null:
-		ShopPanel2.Contents = Item
-		ShopPanel2.add_child(Item)
+		ShopPanel2.AddItem(ItemDataParam)
 	elif ShopPanel3.Contents == null:
-		ShopPanel3.Contents = Item
-		ShopPanel3.add_child(Item)
+		ShopPanel3.AddItem(ItemDataParam)
+
+func RollForItemInShop() -> ItemData:
+	return Items[randi_range(0, Items.size() - 1)]
 
 # Next things to do: Call function three times to add unique items to shop, in shop panel move item sprite to desired position and display and hold desired data
 	
