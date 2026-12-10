@@ -6,6 +6,7 @@
 script = ExtResource("1_x1ium")
 ItemName = "Santa's Green Robe"
 ItemCategory = "Armour"
+SpriteImage = "\"res://Assets/Cracker.png\""
 Armour = true
 ArmourProvided = 0.9
 metadata/_custom_type_script = "uid://bp2qfpqbm2nxj"

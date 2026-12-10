@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var Sprite = $Sprite2D
+
 @export_category("ItemStats")
 @export var ItemName : String
 @export var ItemCategory : String
@@ -22,6 +24,8 @@ extends Node2D
 
 @export_category("ItemData")
 @export var Data : ItemData
+
+var GreenRobeSprite = load("res://Assets/Stocking.png")
 
 var HasAppliedData : bool 
 func _ready() -> void:
@@ -46,3 +50,8 @@ func ApplyItemData(ItemDataResource : ItemData) -> void:
 		AmountAffected = ItemDataResource.AmountAffected
 		Duration = ItemDataResource.Duration
 	HasAppliedData = true
+
+func SetSprite(_SpriteImage) -> void:
+	Sprite.texture = load("res://Assets/Stocking.png")
+	self.top_level = true
+	scale = Vector2(4.0, 4.0)
