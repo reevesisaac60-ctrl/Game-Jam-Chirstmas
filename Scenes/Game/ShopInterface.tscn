@@ -51,7 +51,7 @@ text = "Stats shop"
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_font")
-text = "Item 2"
+text = "Workshop"
 
 [node name="NextWaveButton" type="Button" parent="Center/Items" unique_id=580720469]
 custom_minimum_size = Vector2(200, 60)

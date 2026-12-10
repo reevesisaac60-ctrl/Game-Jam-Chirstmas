@@ -51,7 +51,7 @@ func ApplyItemData(ItemDataResource : ItemData) -> void:
 		Duration = ItemDataResource.Duration
 	HasAppliedData = true
 
-func SetSprite(_SpriteImage) -> void:
-	Sprite.texture = load("res://Assets/Stocking.png")
-	self.top_level = true
-	scale = Vector2(4.0, 4.0)
+#func SetSprite(_SpriteImage) -> void:
+	#Sprite.texture = load("res://Assets/Stocking.png")
+	#self.top_level = true
+	#scale = Vector2(4.0, 4.0)
