@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dfsv36h0m5t10"]
+
+[ext_resource type="Script" uid="uid://bp2qfpqbm2nxj" path="res://Scripts/ItemData.gd" id="1_6apss"]
+
+[resource]
+script = ExtResource("1_6apss")
+ItemName = "Stocking"
+ItemCategory = "Storage"
+Storage = true
+StoresSnow = true
+Capacity = 50
+metadata/_custom_type_script = "uid://bp2qfpqbm2nxj"

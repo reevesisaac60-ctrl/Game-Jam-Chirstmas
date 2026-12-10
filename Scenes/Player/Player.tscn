@@ -100,7 +100,6 @@ offset_top = 1027.0
 offset_right = 53.0
 offset_bottom = 1050.0
 label_settings = SubResource("LabelSettings_825xp")
-metadata/_edit_group_ = true
 
 [node name="GameOver" parent="UI" unique_id=1865787458 instance=ExtResource("8_gameover")]
 

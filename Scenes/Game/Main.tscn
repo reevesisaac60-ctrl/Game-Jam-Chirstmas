@@ -2,11 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://c4ulnwcm30ma0" path="res://Scenes/Player/Player.tscn" id="1_1wrua"]
 [ext_resource type="Script" uid="uid://brsge5wt05vsk" path="res://Scripts/Main.gd" id="1_cyew3"]
-[ext_resource type="Texture2D" uid="uid://c88wy7qps46j2" path="res://Assets/Snwo.png" id="2_y4a8c"]
 [ext_resource type="PackedScene" uid="uid://c7tmjx8ao3mm2" path="res://Scenes/Game/EnemySpawn.tscn" id="5_c6dyv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c6dyv"]
-texture = ExtResource("2_y4a8c")
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_cyew3"]

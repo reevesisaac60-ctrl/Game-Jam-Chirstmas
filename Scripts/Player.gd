@@ -26,6 +26,8 @@ signal Died
 @export var DamageTakenMult : float = 1.00
 @export var SnowballCapacity : int = 10
 @export var Snowballs : int 
+@export var SnowballPickupTime : float = 1.0
+
 
 @export_category("Currency")
 @export var Money : float = 0.0
@@ -39,13 +41,18 @@ var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction 
 var ThrowTimer : float = 0.0
 var Alive : bool = true
 var IsHealing : bool = false
+var IsCollectingSnowballs : bool = false
 
 func _ready() -> void:
 	Health = MaxHealth
 	Snowballs = SnowballCapacity
 
 func _unhandled_input(_event) -> void:
-	if Input.is_action_just_pressed("GatherSnow"):
+	if Input.is_action_just_pressed("GatherSnow") and Snowballs != SnowballCapacity:
+		var SnowballPickUpTimer = get_tree().create_timer(SnowballPickupTime)
+		IsCollectingSnowballs = true
+		await SnowballPickUpTimer.timeout
+		IsCollectingSnowballs = false
 		if Snowballs <= SnowballCapacity - 5:
 			Snowballs += 5 # Hardcoded
 		elif Snowballs <= SnowballCapacity:
@@ -59,25 +66,27 @@ func _physics_process(Delta: float) -> void:
 
 
 func HandleMovement(Delta) -> void:
-	var Direction = Input.get_vector("MoveLeft", "MoveRight", "MoveUp", "MoveDown")
-	
-	if Direction.x != 0.0:
-		SpriteNode.flip_h = Direction.x < 0.0
-	
-	if Direction != Vector2.ZERO:
-		MovementVelocity = MovementVelocity.move_toward(Direction * MovementSpeed, Acceleration * Delta)
-	else:
-		# // Slow Down When No Input Is Being Pressed \\ #
-		MovementVelocity = MovementVelocity.move_toward(Vector2.ZERO, Friction * Delta)
-	
-	velocity = MovementVelocity
-	move_and_slide()
+	if not IsCollectingSnowballs:
+		var Direction = Input.get_vector("MoveLeft", "MoveRight", "MoveUp", "MoveDown")
+		
+		if Direction.x != 0.0:
+			SpriteNode.flip_h = Direction.x < 0.0
+		
+		if Direction != Vector2.ZERO:
+			MovementVelocity = MovementVelocity.move_toward(Direction * MovementSpeed, Acceleration * Delta)
+		else:
+			# // Slow Down When No Input Is Being Pressed \\ #
+			MovementVelocity = MovementVelocity.move_toward(Vector2.ZERO, Friction * Delta)
+		
+		velocity = MovementVelocity
+		move_and_slide()
 
 func HandleThrowing(Delta: float) -> void:
-	ThrowTimer = maxf(ThrowTimer - Delta, 0.0)
-	
-	if Input.is_action_pressed("ThrowSnowball") and ThrowTimer <= 0.0 and Snowballs > 0:
-		ThrowSnowball()
+	if not IsCollectingSnowballs:
+		ThrowTimer = maxf(ThrowTimer - Delta, 0.0)
+		
+		if Input.is_action_pressed("ThrowSnowball") and ThrowTimer <= 0.0 and Snowballs > 0:
+			ThrowSnowball()
 
 func ThrowSnowball() -> void:
 	if SnowballScene == null:

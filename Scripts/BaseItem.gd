@@ -1,0 +1,48 @@
+extends Node2D
+
+@export_category("ItemStats")
+@export var ItemName : String
+@export var ItemCategory : String
+@export var Consumable : bool
+@export var Weapon : bool
+@export var Armour : bool
+
+@export_category("WeaponStats")
+@export var Ranged : bool
+@export var Damage : float
+@export var FireRate : float
+
+@export_category("ArmourStats")
+@export var ArmourProvided : float
+
+@export_category("ConsumableStats")
+@export var StatAffected : String
+@export var AmountAffected : float
+@export var Duration : float
+
+@export_category("ItemData")
+@export var Data : ItemData
+
+var HasAppliedData : bool 
+func _ready() -> void:
+	if Data != null and not HasAppliedData:
+		ApplyItemData(Data)
+
+func ApplyItemData(ItemDataResource : ItemData) -> void:
+	Data = ItemDataResource
+	ItemName = ItemDataResource.ItemName
+	ItemCategory = ItemDataResource.ItemCategory
+	Consumable = ItemDataResource.Consumable
+	Weapon = ItemDataResource.Weapon
+	Armour = ItemDataResource.Armour
+	if Weapon:
+		Ranged = ItemDataResource.Ranged
+		Damage = ItemDataResource.Damage
+		FireRate = ItemDataResource.FireRate
+	if Armour:
+		ArmourProvided = ItemDataResource.ArmourProvided
+	if Consumable:
+		StatAffected = ItemDataResource.StatAffected
+		AmountAffected = ItemDataResource.AmountAffected
+		Duration = ItemDataResource.Duration
+	HasAppliedData = true

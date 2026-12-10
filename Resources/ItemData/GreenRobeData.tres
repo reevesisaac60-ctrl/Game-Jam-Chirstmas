@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dch42jlnx4sq6"]
+
+[ext_resource type="Script" uid="uid://bp2qfpqbm2nxj" path="res://Scripts/ItemData.gd" id="1_x1ium"]
+
+[resource]
+script = ExtResource("1_x1ium")
+ItemName = "Santa's Green Robe"
+ItemCategory = "Armour"
+Armour = true
+ArmourProvided = 0.9
+metadata/_custom_type_script = "uid://bp2qfpqbm2nxj"
