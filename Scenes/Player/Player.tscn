@@ -53,7 +53,6 @@ animations = [{
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 SnowballScene = ExtResource("2_h54ih")
-Money = 10000.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525282294]
 position = Vector2(-1.5, 2)
@@ -107,6 +106,7 @@ label_settings = SubResource("LabelSettings_825xp")
 visible = false
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=210252707]
+visible = false
 offset_left = 45.07
 offset_top = 51.195
 offset_right = 539.07
@@ -153,6 +153,7 @@ text = "Item"
 label_settings = SubResource("LabelSettings_0kmp4")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UI" unique_id=809221125]
+visible = false
 offset_left = 200.0
 offset_top = 300.0
 offset_right = 752.0
