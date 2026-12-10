@@ -24,6 +24,9 @@ font = ExtResource("4_4wape")
 [sub_resource type="LabelSettings" id="LabelSettings_825xp"]
 font = ExtResource("4_4wape")
 
+[sub_resource type="LabelSettings" id="LabelSettings_0kmp4"]
+font = ExtResource("4_4wape")
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ude3g"]
 animations = [{
 "frames": [{
@@ -94,6 +97,98 @@ metadata/_edit_group_ = true
 
 [node name="ItemShop" parent="UI" unique_id=1823517494 instance=ExtResource("9_0kmp4")]
 visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=210252707]
+offset_left = 45.07
+offset_top = 51.195
+offset_right = 539.07
+offset_bottom = 825.0
+
+[node name="ItemLabel" type="Label" parent="UI/VBoxContainer" unique_id=857670853]
+layout_mode = 2
+text = "Stats;"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel8" type="Label" parent="UI/VBoxContainer" unique_id=427871802]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel2" type="Label" parent="UI/VBoxContainer" unique_id=1026755873]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel3" type="Label" parent="UI/VBoxContainer" unique_id=359162989]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel4" type="Label" parent="UI/VBoxContainer" unique_id=764841194]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel5" type="Label" parent="UI/VBoxContainer" unique_id=1483738135]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel6" type="Label" parent="UI/VBoxContainer" unique_id=1058928441]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel7" type="Label" parent="UI/VBoxContainer" unique_id=1790850822]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI" unique_id=809221125]
+offset_left = 200.0
+offset_top = 300.0
+offset_right = 752.0
+offset_bottom = 619.83
+
+[node name="ItemLabel" type="Label" parent="UI/VBoxContainer2" unique_id=969217369]
+layout_mode = 2
+text = "Items:"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel8" type="Label" parent="UI/VBoxContainer2" unique_id=1359639353]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel2" type="Label" parent="UI/VBoxContainer2" unique_id=1380946793]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel3" type="Label" parent="UI/VBoxContainer2" unique_id=3092546]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel4" type="Label" parent="UI/VBoxContainer2" unique_id=376466943]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel5" type="Label" parent="UI/VBoxContainer2" unique_id=111995799]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel6" type="Label" parent="UI/VBoxContainer2" unique_id=701673165]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="ItemLabel7" type="Label" parent="UI/VBoxContainer2" unique_id=1575479129]
+layout_mode = 2
+text = "Item"
+label_settings = SubResource("LabelSettings_0kmp4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1898882428]
 sprite_frames = SubResource("SpriteFrames_ude3g")

@@ -22,4 +22,7 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="ShopInterface" parent="." unique_id=2046623759 instance=ExtResource("2_rjm2b")]
-position = Vector2(371, 225)
+offset_left = 371.0
+offset_top = 225.0
+offset_right = 371.0
+offset_bottom = 225.0
