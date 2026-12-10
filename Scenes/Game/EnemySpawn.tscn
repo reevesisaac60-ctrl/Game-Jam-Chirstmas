@@ -5,10 +5,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spawn"]
 size = Vector2(400, 300)
 
-[node name="EnemySpawn" type="Area2D"]
-script = ExtResource("1_rjvd3")
+[node name="EnemySpawn" type="Area2D" unique_id=1811065554]
 monitoring = false
 monitorable = false
+script = ExtResource("1_rjvd3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1455374056]
 shape = SubResource("RectangleShape2D_spawn")

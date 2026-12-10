@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://wtjetpbdji27" path="res://Assets/Player2.png" id="7_t26db"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/GameOver.tscn" id="8_gameover"]
 [ext_resource type="PackedScene" uid="uid://b2wwce4w6o0y7" path="res://Scenes/UI/ItemShop.tscn" id="9_0kmp4"]
+[ext_resource type="Shader" uid="uid://cc0utgutkomqh" path="res://Shaders/Shadow.gdshader" id="10_i5acl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
 size = Vector2(11, 16)
@@ -26,6 +27,13 @@ font = ExtResource("4_4wape")
 
 [sub_resource type="LabelSettings" id="LabelSettings_0kmp4"]
 font = ExtResource("4_4wape")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_epg6k"]
+shader = ExtResource("10_i5acl")
+shader_parameter/shadow_color = Color(0.08, 0.05, 0.15, 0.55)
+shader_parameter/shadow_size = Vector2(0.32, 0.09)
+shader_parameter/shadow_offset = Vector2(0, 0.37)
+shader_parameter/edge_softness = 0.008
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ude3g"]
 animations = [{
@@ -65,6 +73,7 @@ anchor_bottom = 1.0
 offset_top = -30.0
 offset_right = 40.0
 grow_vertical = 0
+text = "hera"
 label_settings = SubResource("LabelSettings_c6dyv")
 
 [node name="WaveLabel" type="Label" parent="UI" unique_id=2134338398]
@@ -190,7 +199,8 @@ layout_mode = 2
 text = "Item"
 label_settings = SubResource("LabelSettings_0kmp4")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1898882428]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1211564396]
+material = SubResource("ShaderMaterial_epg6k")
 sprite_frames = SubResource("SpriteFrames_ude3g")
 animation = &"Idle"
 autoplay = "Idle"

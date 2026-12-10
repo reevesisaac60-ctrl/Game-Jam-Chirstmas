@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7pf130inhbbt"
-path="res://.godot/imported/Snowman_Sprite.png-cf47ada6e0bef1e5a9ef0dc757a9aa68.ctex"
+uid="uid://cyd3khdmgm63v"
+path="res://.godot/imported/Stocking.png-124f574bcb4df2773973c9b81c7de791.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Snowman_Sprite.png"
-dest_files=["res://.godot/imported/Snowman_Sprite.png-cf47ada6e0bef1e5a9ef0dc757a9aa68.ctex"]
+source_file="res://Assets/Stocking.png"
+dest_files=["res://.godot/imported/Stocking.png-124f574bcb4df2773973c9b81c7de791.ctex"]
 
 [params]
 
