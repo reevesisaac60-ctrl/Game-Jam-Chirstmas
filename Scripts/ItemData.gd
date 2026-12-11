@@ -4,7 +4,7 @@ class_name ItemData
 @export_category("ItemStats")
 @export var ItemName : String 
 @export var ItemCategory : String
-@export var SpriteImage : String 
+@export var ItemTexture : Texture2D
 @export var Consumable : bool 
 @export var Weapon : bool 
 @export var Armour : bool 

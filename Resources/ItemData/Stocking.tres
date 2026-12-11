@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dfsv36h0m5t10"]
 
 [ext_resource type="Script" uid="uid://bp2qfpqbm2nxj" path="res://Scripts/ItemData.gd" id="1_6apss"]
+[ext_resource type="Texture2D" uid="uid://cyd3khdmgm63v" path="res://Assets/Stocking.png" id="1_ulcxa"]
 
 [resource]
 script = ExtResource("1_6apss")
 ItemName = "Stocking"
 ItemCategory = "Storage"
-SpriteImage = "res://Assets/Stocking.png"
+SpriteImage = ExtResource("1_ulcxa")
 Storage = true
 StoresSnow = true
 Capacity = 50

@@ -25,16 +25,22 @@ extends Node2D
 @export_category("ItemData")
 @export var Data : ItemData
 
-var GreenRobeSprite = load("res://Assets/Stocking.png")
 
-var HasAppliedData : bool 
+var GreenRobeSprite = load("res://Assets/Stocking.png")
+var ItemTexture : Texture
+var HasAppliedData : bool = false
+ 
 func _ready() -> void:
+	print("Item is in tree")
+	ApplyItemData(Data)
 	if Data != null and not HasAppliedData:
 		ApplyItemData(Data)
 
 func ApplyItemData(ItemDataResource : ItemData) -> void:
 	Data = ItemDataResource
+	print("Data:", Data)
 	ItemName = ItemDataResource.ItemName
+	print(ItemName)
 	ItemCategory = ItemDataResource.ItemCategory
 	Consumable = ItemDataResource.Consumable
 	Weapon = ItemDataResource.Weapon
@@ -49,6 +55,8 @@ func ApplyItemData(ItemDataResource : ItemData) -> void:
 		StatAffected = ItemDataResource.StatAffected
 		AmountAffected = ItemDataResource.AmountAffected
 		Duration = ItemDataResource.Duration
+	ItemTexture = ItemDataResource.ItemTexture
+	Sprite.texture = ItemDataResource.ItemTexture
 	HasAppliedData = true
 
 #func SetSprite(_SpriteImage) -> void:
