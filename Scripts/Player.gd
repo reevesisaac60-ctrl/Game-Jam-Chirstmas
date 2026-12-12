@@ -35,6 +35,8 @@ signal Died
 
 @onready var UINode = $UI
 @onready var SpriteNode = $AnimatedSprite2D
+@onready var ItemShop = $UI/ItemShop
+@onready var InventoryScene = $UI/Inventory
 
 var Health : float = 100.0
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
@@ -43,9 +45,14 @@ var Alive : bool = true
 var IsHealing : bool = false
 var IsCollectingSnowballs : bool = false
 
+var Inventory = []
+var ArmourItem : ItemData
+
+
 func _ready() -> void:
 	Health = MaxHealth
 	Snowballs = SnowballCapacity
+	ItemShop.ItemAddedToInventory.connect(AddItemToInventory)
 
 func _unhandled_input(_event) -> void:
 	if Input.is_action_just_pressed("GatherSnow") and Snowballs != SnowballCapacity:
@@ -138,3 +145,10 @@ func HandleHealthRegeneration() -> void:
 			Health = MaxHealth
 		HealthChanged.emit(Health)
 		IsHealing = false
+
+func AddItemToInventory(AddedItemData : ItemData) -> void:
+	Inventory.append(AddedItemData)
+	InventoryScene.UpdateInventoryLabel(Inventory)
+	if AddedItemData.Armour and AddedItemData.ArmourProvided > (1 - DamageTakenMultAfterArmourItem):
+		ArmourItem = AddedItemData
+		

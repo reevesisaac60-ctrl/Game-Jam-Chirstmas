@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://d3l7f05x3vdmy"]
+
+[ext_resource type="LabelSettings" uid="uid://bqtnrvhkhdmwg" path="res://Assets/StandardLabelSettings.tres" id="1_e1txq"]
+[ext_resource type="Script" uid="uid://bav7qcdxmecs8" path="res://Scripts/Inventory.gd" id="1_wgut6"]
+[ext_resource type="FontFile" uid="uid://d5f06fh7p6wa" path="res://Assets/pixel.ttf" id="3_hidd4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wgut6"]
+font = ExtResource("3_hidd4")
+font_size = 24
+
+[node name="Inventory" type="Control" unique_id=338816539]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wgut6")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1068164539]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.78431374, 0.28627452, 0.1764706, 1)
+
+[node name="InventoryLabel" type="Label" parent="." unique_id=2041498336]
+custom_minimum_size = Vector2(400, 1080)
+layout_mode = 0
+offset_right = 370.0
+offset_bottom = 1080.0
+label_settings = ExtResource("1_e1txq")
+autowrap_mode = 3
+
+[node name="InformationLabel" type="Label" parent="." unique_id=598219453]
+layout_mode = 0
+offset_left = 509.0
+offset_top = 1013.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+text = "The game is paused   "
+label_settings = SubResource("LabelSettings_wgut6")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Button" type="Button" parent="." unique_id=1186539854]
+layout_mode = 0
+offset_left = 1848.0
+offset_right = 1920.0
+offset_bottom = 108.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

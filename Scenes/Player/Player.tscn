@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://wtjetpbdji27" path="res://Assets/Player2.png" id="7_t26db"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/GameOver.tscn" id="8_gameover"]
 [ext_resource type="PackedScene" uid="uid://b2wwce4w6o0y7" path="res://Scenes/UI/ItemShop.tscn" id="9_0kmp4"]
+[ext_resource type="PackedScene" uid="uid://d3l7f05x3vdmy" path="res://Scenes/Player/Inventory.tscn" id="10_epg6k"]
 [ext_resource type="Shader" uid="uid://cc0utgutkomqh" path="res://Shaders/Shadow.gdshader" id="10_i5acl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwon2"]
@@ -198,6 +199,9 @@ label_settings = SubResource("LabelSettings_0kmp4")
 layout_mode = 2
 text = "Item"
 label_settings = SubResource("LabelSettings_0kmp4")
+
+[node name="Inventory" parent="UI" unique_id=338816539 instance=ExtResource("10_epg6k")]
+visible = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1211564396]
 material = SubResource("ShaderMaterial_epg6k")
