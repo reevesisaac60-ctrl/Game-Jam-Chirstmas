@@ -26,40 +26,44 @@ extends Node2D
 @export var Data : ItemData
 
 
-var GreenRobeSprite = load("res://Assets/Stocking.png")
+var GreenRobeTexture = load("res://Assets/Stocking.png")
 var ItemTexture : Texture
 var HasAppliedData : bool = false
  
 func _ready() -> void:
 	print("Item is in tree")
-	ApplyItemData(Data)
 	if Data != null and not HasAppliedData:
+		ApplyItemData(Data)
+
+func _process(_delta):
+	if not HasAppliedData and Data:
 		ApplyItemData(Data)
 
 func ApplyItemData(ItemDataResource : ItemData) -> void:
 	Data = ItemDataResource
 	print("Data:", Data)
-	ItemName = ItemDataResource.ItemName
+	ItemName = Data.ItemName
 	print(ItemName)
-	ItemCategory = ItemDataResource.ItemCategory
-	Consumable = ItemDataResource.Consumable
-	Weapon = ItemDataResource.Weapon
-	Armour = ItemDataResource.Armour
+	ItemCategory = Data.ItemCategory
+	Consumable = Data.Consumable
+	Weapon = Data.Weapon
+	Armour = Data.Armour
 	if Weapon:
-		Ranged = ItemDataResource.Ranged
-		Damage = ItemDataResource.Damage
-		FireRate = ItemDataResource.FireRate
+		Ranged = Data.Ranged
+		Damage = Data.Damage
+		FireRate = Data.FireRate
 	if Armour:
-		ArmourProvided = ItemDataResource.ArmourProvided
+		ArmourProvided = Data.ArmourProvided
 	if Consumable:
-		StatAffected = ItemDataResource.StatAffected
-		AmountAffected = ItemDataResource.AmountAffected
-		Duration = ItemDataResource.Duration
-	ItemTexture = ItemDataResource.ItemTexture
-	Sprite.texture = ItemDataResource.ItemTexture
+		StatAffected = Data.StatAffected
+		AmountAffected = Data.AmountAffected
+		Duration = Data.Duration
+	ItemTexture = Data.ItemTexture
+	print("data set")
+	#SetSprite(null)
 	HasAppliedData = true
 
-#func SetSprite(_SpriteImage) -> void:
-	#Sprite.texture = load("res://Assets/Stocking.png")
-	#self.top_level = true
-	#scale = Vector2(4.0, 4.0)
+func SetSprite(_SpriteImage) -> void:
+	Sprite.texture = Data.ItemTexture
+	self.top_level = true
+	scale = Vector2(4.0, 4.0)

@@ -1,22 +1,35 @@
 extends Node2D
 
+signal AttemptedItemPurchase(ItemPurchasedData)
 var Contents
 
 var BaseItem : PackedScene = preload("res://Scenes/Game/BaseItem.tscn")
 
 @onready var ItemIcon = $ItemIcon
-
+@onready var CostLabel = $PurchaseButton/CostLabel
 @onready var InfoLabel = $InfoLabel
+
+var Item
 
 func AddItem(ItemDataParam : ItemData):
 	print(ItemDataParam)
-	var Item = BaseItem.instantiate()
+	Item = BaseItem.instantiate()
 	add_child(Item)
 	Item.Data = ItemDataParam
+	print(Item.Data)
 	Contents = Item
-	print(Item)
+	print("item is:", Item)
 	#Item.SetSprite(Item.Data.SpriteImage)
-	InfoLabel.text = "Name: %s \n Category: %s \n " % [Item.Data.ItemName, Item.ItemCategory]
-	ItemIcon.texture = Item.ItemTexture
+	InfoLabel.text = "Name: %s \nCategory: %s \n " % [Item.Data.ItemName, Item.Data.ItemCategory]
+	CostLabel.text = "$%.1f" % Item.Data.Cost
+	ItemIcon.texture = Item.Data.ItemTexture
+	ItemIcon.scale = Vector2(10, 10)
+	Item.position = Vector2(225.0, 120.0)
+	Item.scale = Vector2(5.0, 5.0)
 	
 # Try to display item and item info next :)
+
+
+func _on_purchase_button_pressed():
+	if Item:
+		AttemptedItemPurchase.emit(Item.Data)

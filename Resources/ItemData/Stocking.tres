@@ -7,7 +7,8 @@
 script = ExtResource("1_6apss")
 ItemName = "Stocking"
 ItemCategory = "Storage"
-SpriteImage = ExtResource("1_ulcxa")
+ItemTexture = ExtResource("1_ulcxa")
+Cost = 500.0
 Storage = true
 StoresSnow = true
 Capacity = 50

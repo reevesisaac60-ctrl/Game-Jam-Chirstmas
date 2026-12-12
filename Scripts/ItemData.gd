@@ -5,6 +5,7 @@ class_name ItemData
 @export var ItemName : String 
 @export var ItemCategory : String
 @export var ItemTexture : Texture2D
+@export var Cost : float
 @export var Consumable : bool 
 @export var Weapon : bool 
 @export var Armour : bool 
@@ -26,3 +27,7 @@ class_name ItemData
 @export_category("StorageStats")
 @export var StoresSnow : bool
 @export var Capacity : int
+
+@export_category("UniqueStats")
+@export var UniqueStatName : String
+@export var UniqueStatAmount : float

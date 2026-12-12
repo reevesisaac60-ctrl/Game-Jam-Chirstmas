@@ -9,6 +9,10 @@
 font = ExtResource("2_4miyr")
 font_size = 48
 
+[sub_resource type="LabelSettings" id="LabelSettings_ill8x"]
+font = ExtResource("2_4miyr")
+font_size = 24
+
 [node name="ItemShop" type="Control" unique_id=1823517494]
 layout_mode = 3
 anchors_preset = 15
@@ -63,10 +67,21 @@ offset_bottom = 1080.0
 layout_mode = 2
 text = "Santa's Honour:"
 label_settings = ExtResource("3_3uq11")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ExitButton" type="Button" parent="." unique_id=12915852]
 layout_mode = 0
 offset_right = 120.0
 offset_bottom = 77.0
+
+[node name="ErrorLabel" type="Label" parent="." unique_id=792095021]
+layout_mode = 0
+offset_top = 1003.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+label_settings = SubResource("LabelSettings_ill8x")
+horizontal_alignment = 1
+vertical_alignment = 2
 
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

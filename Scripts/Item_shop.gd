@@ -1,25 +1,33 @@
 extends Control
 
+signal ItemAddedToInventory(AddedItemData : ItemData)
+
+
 @onready var HonourLabel = $CenterThree/HonourLabel
 @onready var ShopPanel = $Center/HBoxContainer/ShopPanel
 @onready var ShopPanel2 = $Center/HBoxContainer/ShopPanel2
 @onready var ShopPanel3 = $Center/HBoxContainer/ShopPanel3
+@onready var ErrorLabel = $ErrorLabel
 
 var MainScene 
-
+var PlayerHonour : float
 
 var GreenRobeData : ItemData = preload("res://Resources/ItemData/GreenRobeData.tres")
 var StockingData : ItemData = preload("res://Resources/ItemData/Stocking.tres")
 
-var Items = [GreenRobeData, StockingData]
+var ItemDatas = [GreenRobeData, StockingData]
 
 func _ready():
-	AddItemToShop(RollForItemInShop())
-	
+	for PanelNode in range(0 , 3):
+		AddItemToShop(RollForItemInShop())
+	ShopPanel.AttemptedItemPurchase.connect(HandleItemPurchasing)
+	ShopPanel2.AttemptedItemPurchase.connect(HandleItemPurchasing)
+	ShopPanel3.AttemptedItemPurchase.connect(HandleItemPurchasing)
 	
 
 func UpdateHonourLabel(NewHonour : float) -> void:
 	HonourLabel.text = "Santa's Honour: %.2f" % NewHonour
+	PlayerHonour = NewHonour
 	
 func Open() -> void:
 	get_tree().paused = false
@@ -46,7 +54,22 @@ func AddItemToShop(ItemDataParam : ItemData):
 		ShopPanel3.AddItem(ItemDataParam)
 
 func RollForItemInShop() -> ItemData:
-	return Items[randi_range(0, Items.size() - 1)]
+	return ItemDatas[randi_range(0, ItemDatas.size() - 1)]
+	
+func HandleItemPurchasing(PurchasedItemData):
+	print("pir: ", PurchasedItemData)
+	if PlayerHonour >= PurchasedItemData.Cost:
+		ItemAddedToInventory.emit(PurchasedItemData)
+	else:
+		DisplayInsufficientHonour()
+		
+func DisplayInsufficientHonour():
+	var WarningTimer = get_tree().create_timer(1.2)
+	ErrorLabel.text = "You don't have enough honour for that!"
+	await WarningTimer.timeout
+	ErrorLabel.text = ""
+
+	
 
 # Next things to do: Call function three times to add unique items to shop, in shop panel move item sprite to desired position and display and hold desired data
 	
