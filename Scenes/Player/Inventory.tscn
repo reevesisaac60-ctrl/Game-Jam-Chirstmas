@@ -9,6 +9,7 @@ font = ExtResource("3_hidd4")
 font_size = 24
 
 [node name="Inventory" type="Control" unique_id=338816539]
+modulate = Color(1, 1, 1, 0.84705883)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

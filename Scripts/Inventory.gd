@@ -4,7 +4,7 @@ extends Control
 
 
 var IsOpen := false
-
+	
 	
 func UpdateInventoryLabel(Items : Array):
 	for Item in Items:
@@ -19,11 +19,15 @@ func _unhandled_input(_event):
 func Open():
 	visible = true
 	IsOpen = true
-	
+	get_tree().paused = true
+	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 
 func Close():
 	visible = false
 	IsOpen = false
+	get_tree().paused = false
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
 
 
 func _on_button_pressed():
