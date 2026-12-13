@@ -149,6 +149,6 @@ func Die() -> void:
 	EnemyKilled.emit(MoneyDropped, HonourDropped)
 	queue_free()
 	
-func CalculateBossMaxHealth(PlayerSchnappsCount : int):
+func CalculateBossMaxHealth(PlayerSchnappsCount : int) -> void:
 	MaxHealthMult = MaxHealth * pow(0.9, PlayerSchnappsCount)
 	MaxHealthMultAssigned = true

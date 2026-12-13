@@ -69,7 +69,7 @@ func DisplayInsufficientHonour() -> void:
 	await WarningTimer.timeout
 	ErrorLabel.text = ""
 
-func RerollShop():
+func RerollShop() -> void:
 	ShopPanel.RemoveItem()
 	ShopPanel2.RemoveItem()
 	ShopPanel3.RemoveItem()
