@@ -30,6 +30,6 @@ func AddItem(ItemDataParam : ItemData):
 # Try to display item and item info next :)
 
 
-func _on_purchase_button_pressed():
+func OnPurchaseButtonPressed() -> void:
 	if Item:
 		AttemptedItemPurchase.emit(Item.Data)

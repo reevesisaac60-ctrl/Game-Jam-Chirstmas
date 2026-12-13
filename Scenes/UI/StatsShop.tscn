@@ -26,6 +26,7 @@ font = ExtResource("2_ipbfj")
 font_size = 64
 
 [node name="StatsShop" type="Control" unique_id=479131479]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -146,9 +147,9 @@ offset_bottom = 109.0
 text = "Exit"
 label_settings = SubResource("LabelSettings_yf5fn")
 
-[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/SpeedButton" to="." method="_on_speed_button_pressed"]
-[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/MaxHealthButton" to="." method="_on_max_health_button_pressed"]
-[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/HealthRegenButton" to="." method="_on_health_regen_button_pressed"]
-[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/ArmourButton" to="." method="_on_armour_button_pressed"]
-[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/DamageMultButton" to="." method="_on_damage_mult_button_pressed"]
-[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/SpeedButton" to="." method="OnSpeedButtonPressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/MaxHealthButton" to="." method="OnMaxHealthButtonPressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/HealthRegenButton" to="." method="OnHealthRegenButtonPressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/ArmourButton" to="." method="OnArmourButtonPressed"]
+[connection signal="pressed" from="Background/Center/HBoxContainer/Buttons/DamageMultButton" to="." method="OnDamageMultButtonPressed"]
+[connection signal="pressed" from="ExitButton" to="." method="OnExitButtonPressed"]

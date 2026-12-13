@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Snowman
 
-signal EnemyKilled
+signal EnemyKilled(MoneyReward, HonourReward)
 
 @export_category("Movement")
 @export var MovementSpeed : float = 60.0
@@ -101,12 +101,12 @@ func HandleAttacking(Delta : float) -> void:
 	Target.TakeDamage(Damage)
 	AttackTimer = AttackCooldown
 
-func _on_attack_area_body_entered(body) -> void:
-	if body.is_in_group("Player"):
+func OnAttackAreaBodyEntered(Body) -> void:
+	if Body.is_in_group("Player"):
 		IsTargetInAttackArea = true
 
-func _on_attack_area_body_exited(body) -> void:
-	if body.is_in_group("Player"):
+func OnAttackAreaBodyExited(Body) -> void:
+	if Body.is_in_group("Player"):
 		IsTargetInAttackArea = false
 
 func Die() -> void:

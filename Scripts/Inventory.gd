@@ -6,29 +6,28 @@ extends Control
 var IsOpen := false
 	
 	
-func UpdateInventoryLabel(Items : Array):
+func UpdateInventoryLabel(Items : Array) -> void:
+	InventoryLabel.text = ""
 	for Item in Items:
-		InventoryLabel.text += "%s\n" % Item
+		InventoryLabel.text += "%s\n" % Item.ItemName
 
-func _unhandled_input(_event):
+func _unhandled_input(_Event) -> void:
 	if Input.is_action_just_pressed("OpenInventory"):
-		if not IsOpen:
+		if not IsOpen and not get_tree().paused:
 			Open()
 			
 
-func Open():
+func Open() -> void:
 	visible = true
 	IsOpen = true
 	get_tree().paused = true
-	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 
-func Close():
+func Close() -> void:
 	visible = false
 	IsOpen = false
 	get_tree().paused = false
-	process_mode = Node.PROCESS_MODE_ALWAYS
 	
 
 
-func _on_button_pressed():
+func OnButtonPressed() -> void:
 	Close()

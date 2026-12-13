@@ -79,31 +79,31 @@ func DisplayStatCosts() -> void:
 	ArmourCostLabel.text = "$%d" % ArmourCost
 	DamageMultCostLabel.text = "$%d" % DamageMultCost
 	
-func _on_speed_button_pressed() -> void:
+func OnSpeedButtonPressed() -> void:
 	if PlayerNode.Money >= SpeedCost:
 		PlayerNode.Money -= SpeedCost
 		SpeedUpgrades += 1
 		CalculateStatCosts()
 
-func _on_max_health_button_pressed() -> void:
+func OnMaxHealthButtonPressed() -> void:
 	if PlayerNode.Money >= MaxHealthCost:
 		PlayerNode.Money -= MaxHealthCost
 		MaxHealthUpgrades += 1
 		CalculateStatCosts()
 
-func _on_health_regen_button_pressed() -> void:
+func OnHealthRegenButtonPressed() -> void:
 	if PlayerNode.Money >= HealthRegenCost:
 		PlayerNode.Money -= HealthRegenCost
 		HealthRegenUpgrades += 1
 		CalculateStatCosts()
 
-func _on_armour_button_pressed() -> void:
+func OnArmourButtonPressed() -> void:
 	if PlayerNode.Money >= ArmourCost:
 		PlayerNode.Money -= ArmourCost
 		ArmourUpgrades += 1
 		CalculateStatCosts()
 		
-func _on_damage_mult_button_pressed() -> void:
+func OnDamageMultButtonPressed() -> void:
 	if PlayerNode.Money >= DamageMultCost:
 		PlayerNode.Money -= DamageMultCost
 		DamageMultUpgrades += 1
@@ -118,12 +118,10 @@ func CalculatePlayerStats() -> void:
 	PlayerNode.DamageMult = 1.00 * (pow(1.1, DamageMultUpgrades))
 
 func Open() -> void:
-	get_tree().paused = false
 	visible = true
 	
 func Close() -> void:
-	get_tree().paused = true
 	visible = false
 
-func _on_exit_button_pressed() -> void:
+func OnExitButtonPressed() -> void:
 	Close()

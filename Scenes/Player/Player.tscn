@@ -31,10 +31,10 @@ font = ExtResource("4_4wape")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_epg6k"]
 shader = ExtResource("10_i5acl")
-shader_parameter/shadow_color = Color(0.08, 0.05, 0.15, 0.55)
-shader_parameter/shadow_size = Vector2(0.32, 0.09)
-shader_parameter/shadow_offset = Vector2(0, 0.37)
-shader_parameter/edge_softness = 0.008
+shader_parameter/ShadowColor = Color(0.08, 0.05, 0.15, 0.55)
+shader_parameter/ShadowSize = Vector2(0.32, 0.09)
+shader_parameter/ShadowOffset = Vector2(0, 0.37)
+shader_parameter/EdgeSoftness = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ude3g"]
 animations = [{
@@ -73,7 +73,6 @@ anchor_bottom = 1.0
 offset_top = -30.0
 offset_right = 40.0
 grow_vertical = 0
-text = "hera"
 label_settings = SubResource("LabelSettings_c6dyv")
 
 [node name="WaveLabel" type="Label" parent="UI" unique_id=2134338398]
@@ -202,6 +201,31 @@ label_settings = SubResource("LabelSettings_0kmp4")
 
 [node name="Inventory" parent="UI" unique_id=338816539 instance=ExtResource("10_epg6k")]
 visible = false
+
+[node name="BossHealthBar" type="ProgressBar" parent="UI" unique_id=1830380036]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 200.0
+offset_top = 12.0
+offset_right = -200.0
+offset_bottom = 36.0
+grow_horizontal = 2
+max_value = 2000.0
+value = 2000.0
+show_percentage = false
+
+[node name="BossHealthLabel" type="Label" parent="UI" unique_id=1190200279]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 200.0
+offset_top = 36.0
+offset_right = -200.0
+offset_bottom = 56.0
+grow_horizontal = 2
+text = "Krampus"
+horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1211564396]
 material = SubResource("ShaderMaterial_epg6k")

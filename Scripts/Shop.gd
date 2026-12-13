@@ -11,7 +11,10 @@ func _ready() -> void:
 	NextWaveButton.pressed.connect(OnNextWavePressed)
 
 func Open(ClearedWave : int = 0) -> void:
-	TitleLabel.text = "Wave %d cleared" % ClearedWave
+	if ClearedWave > 0:
+		TitleLabel.text = "Wave %d cleared" % ClearedWave
+	else:
+		TitleLabel.text = "Shop"
 	visible = true
 	get_tree().paused = true
 	
@@ -24,9 +27,9 @@ func OnNextWavePressed() -> void:
 	Close()
 	NextWaveRequested.emit()
 
-func _on_button_pressed() -> void:
+func OnStatsShopPressed() -> void:
 	StatsShopTriggered.emit()
 
 
-func _on_button_2_pressed():
+func OnItemShopPressed() -> void:
 	ItemShopTriggered.emit()

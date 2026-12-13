@@ -43,4 +43,4 @@ text = "Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus 
 label_settings = SubResource("LabelSettings_g4v7s")
 autowrap_mode = 3
 
-[connection signal="pressed" from="PurchaseButton" to="." method="_on_purchase_button_pressed"]
+[connection signal="pressed" from="PurchaseButton" to="." method="OnPurchaseButtonPressed"]

@@ -9,6 +9,7 @@ font = ExtResource("3_hidd4")
 font_size = 24
 
 [node name="Inventory" type="Control" unique_id=338816539]
+process_mode = 3
 modulate = Color(1, 1, 1, 0.84705883)
 layout_mode = 3
 anchors_preset = 15
@@ -49,4 +50,4 @@ offset_left = 1848.0
 offset_right = 1920.0
 offset_bottom = 108.0
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button" to="." method="OnButtonPressed"]

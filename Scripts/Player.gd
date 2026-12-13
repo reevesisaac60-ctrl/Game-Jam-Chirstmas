@@ -54,7 +54,7 @@ func _ready() -> void:
 	Snowballs = SnowballCapacity
 	ItemShop.ItemAddedToInventory.connect(AddItemToInventory)
 
-func _unhandled_input(_event) -> void:
+func _unhandled_input(_Event) -> void:
 	if Input.is_action_just_pressed("GatherSnow") and Snowballs != SnowballCapacity:
 		var SnowballPickUpTimer = get_tree().create_timer(SnowballPickupTime)
 		IsCollectingSnowballs = true
@@ -151,4 +151,6 @@ func AddItemToInventory(AddedItemData : ItemData) -> void:
 	InventoryScene.UpdateInventoryLabel(Inventory)
 	if AddedItemData.Armour and AddedItemData.ArmourProvided > (1 - DamageTakenMultAfterArmourItem):
 		ArmourItem = AddedItemData
+		DamageTakenMultAfterArmourItem = 1.0 - AddedItemData.ArmourProvided
+		UINode.StatsShop.CalculatePlayerStats()
 		

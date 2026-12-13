@@ -35,7 +35,7 @@ func _ready() -> void:
 	if Data != null and not HasAppliedData:
 		ApplyItemData(Data)
 
-func _process(_delta):
+func _process(_Delta) -> void:
 	if not HasAppliedData and Data:
 		ApplyItemData(Data)
 

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cgj5rs1sgf180"]
+
+[ext_resource type="Script" uid="uid://bogs5hxf7g27n" path="res://Scripts/Krampus.gd" id="1_krampus"]
+[ext_resource type="Texture2D" uid="uid://b8ljsd1m8tx5n" path="res://Assets/Krampus.png" id="2_sprite"]
+[ext_resource type="Shader" uid="uid://cc0utgutkomqh" path="res://Shaders/Shadow.gdshader" id="3_shadow"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/KrampusProjectile.tscn" id="4_proj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(22, 28)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
+shader = ExtResource("3_shadow")
+shader_parameter/ShadowColor = Color(0.08, 0.05, 0.15, 0.55)
+shader_parameter/ShadowSize = Vector2(0.32, 0.09)
+shader_parameter/ShadowOffset = Vector2(0, 0.42)
+shader_parameter/EdgeSoftness = 0.008
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 18.0
+
+[node name="Krampus" type="CharacterBody2D" unique_id=1042339667 groups=["Boss", "Enemies"]]
+script = ExtResource("1_krampus")
+ProjectileScene = ExtResource("4_proj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1986663599]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=476220239]
+material = SubResource("ShaderMaterial_shadow")
+texture = ExtResource("2_sprite")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=753723175]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=972446109]
+shape = SubResource("CircleShape2D_attack")
+
+[connection signal="body_entered" from="AttackArea" to="." method="OnAttackAreaBodyEntered"]
+[connection signal="body_exited" from="AttackArea" to="." method="OnAttackAreaBodyExited"]
