@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://du0dmljpixlln"]
+
+[ext_resource type="Texture2D" uid="uid://b3fbamvemtiav" path="res://Assets/Shovel.png" id="1_htwnm"]
+[ext_resource type="Script" uid="uid://bp2qfpqbm2nxj" path="res://Scripts/ItemData.gd" id="1_iohnt"]
+
+[resource]
+script = ExtResource("1_iohnt")
+ItemName = "Shovel"
+ItemCategory = "Unique"
+ItemTexture = ExtResource("1_htwnm")
+Cost = 50.0
+UniqueStatName = "ShovelSpeed"
+UniqueStatAmount = 0.2
+metadata/_custom_type_script = "uid://bp2qfpqbm2nxj"

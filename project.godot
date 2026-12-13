@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Christmas Tower Defense"
+config/name="Krampusnacht"
 run/main_scene="uid://qrnxqu5it04c"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"

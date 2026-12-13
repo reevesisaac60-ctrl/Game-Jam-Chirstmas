@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://m8cqyqt60wl4"]
+
+[ext_resource type="Texture2D" uid="uid://bt2ojaccl6x3c" path="res://Assets/Cracker.png" id="1_plh3g"]
+[ext_resource type="Script" uid="uid://bp2qfpqbm2nxj" path="res://Scripts/ItemData.gd" id="1_sx1db"]
+
+[resource]
+script = ExtResource("1_sx1db")
+ItemName = "Christmas Cracker"
+ItemCategory = "Weapon"
+ItemTexture = ExtResource("1_plh3g")
+Cost = 10.0
+Consumable = true
+Weapon = true
+Ranged = true
+Damage = 20.0
+FireRate = 0.2
+metadata/_custom_type_script = "uid://bp2qfpqbm2nxj"

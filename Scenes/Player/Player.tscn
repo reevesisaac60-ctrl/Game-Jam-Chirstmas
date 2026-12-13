@@ -31,10 +31,10 @@ font = ExtResource("4_4wape")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_epg6k"]
 shader = ExtResource("10_i5acl")
-shader_parameter/shadow_color = Color(0.08, 0.05, 0.15, 0.55)
-shader_parameter/shadow_size = Vector2(0.32, 0.09)
-shader_parameter/shadow_offset = Vector2(0, 0.37)
-shader_parameter/edge_softness = 0.008
+shader_parameter/ShadowColor = Color(0.08, 0.05, 0.15, 0.55)
+shader_parameter/ShadowSize = Vector2(0.32, 0.09)
+shader_parameter/ShadowOffset = Vector2(0, 0.42)
+shader_parameter/EdgeSoftness = 0.008
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ude3g"]
 animations = [{

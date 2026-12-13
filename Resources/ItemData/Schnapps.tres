@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bybgh1rpucjt8"]
+
+[ext_resource type="Script" uid="uid://bp2qfpqbm2nxj" path="res://Scripts/ItemData.gd" id="1_o65sq"]
+
+[resource]
+script = ExtResource("1_o65sq")
+ItemName = "Schnapps"
+ItemCategory = "Consumable"
+Cost = 500.0
+Consumable = true
+StatAffected = "BossMaxHealth"
+AmountAffected = -500.0
+metadata/_custom_type_script = "uid://bp2qfpqbm2nxj"

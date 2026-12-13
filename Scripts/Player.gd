@@ -3,6 +3,7 @@ class_name Player
 
 signal HealthChanged(NewHealth)
 signal Died
+signal SchnappsCountChanged(SchnappsAmount : int)
 
 @export_category("Movement")
 @export var MovementSpeed : float = 120.0
@@ -27,6 +28,7 @@ signal Died
 @export var SnowballCapacity : int = 10
 @export var Snowballs : int 
 @export var SnowballPickupTime : float = 1.0
+@export var SchnappsCount : int
 
 
 @export_category("Currency")
@@ -37,6 +39,7 @@ signal Died
 @onready var SpriteNode = $AnimatedSprite2D
 @onready var ItemShop = $UI/ItemShop
 @onready var InventoryScene = $UI/Inventory
+
 
 var Health : float = 100.0
 var MovementVelocity : Vector2 = Vector2.ZERO # // Setting A Vector 2 Direction For Velocity And Setting It To Zero \\ #
@@ -52,6 +55,7 @@ func _ready() -> void:
 	Health = MaxHealth
 	Snowballs = SnowballCapacity
 	ItemShop.ItemAddedToInventory.connect(AddItemToInventory)
+	
 	
 func _unhandled_input(_Event) -> void:
 	if Input.is_action_just_pressed("GatherSnow") and Snowballs != SnowballCapacity:
@@ -156,6 +160,12 @@ func AddItemToInventory(AddedItemData : ItemData) -> void:
 		UINode.StatsShop.CalculatePlayerStats()
 	if AddedItemData.ItemCategory == "Storage":
 		UpdateSnowballCapacity(AddedItemData.Capacity)
+	if AddedItemData.ItemName == "Schnapps":
+		CalculateSchnappsCount()
+		SchnappsCountChanged.emit(SchnappsCount)
+	if AddedItemData.UniqueStatName == "ShovelSpeed":
+		SnowballPickupTime = AddedItemData.UniqueStatAmount
+		
 	MainScene.HonourChanged.emit(Honour)
 	
 func SetMainScene(NewMainScene) -> void:
@@ -172,3 +182,11 @@ func CheckForStockings() -> int:
 func UpdateSnowballCapacity(CapacityPer : int) -> void:
 	SnowballCapacity = 10 + CheckForStockings() * CapacityPer
 	UINode.UpdateSnowballsLabel(Snowballs, SnowballCapacity)
+	
+func CalculateSchnappsCount() -> void:
+	SchnappsCount = 0
+	for Item in Inventory:
+		if Item.ItemName == "Schnapps":
+			SchnappsCount += 1
+	
+	

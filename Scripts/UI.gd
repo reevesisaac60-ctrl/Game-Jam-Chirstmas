@@ -32,6 +32,7 @@ func _ready() -> void:
 	ShopInterface.ItemShopTriggered.connect(ItemShop.Open)
 	ItemShop.SetMainScene(MainScene)
 	HideBossHealthBar()
+	ShopInterface.NextWaveRequested.connect(ItemShop.RerollShop)
 
 func UpdateWaveLabel(NewWave : int) -> void:
 	WaveLabel.text = "Wave: %d  Crank: x%.1f" % [NewWave, WaveData.GetCrank(NewWave)]
@@ -51,7 +52,7 @@ func OnBossSpawned(BossNode : Node) -> void:
 		TrackedBoss.HealthChanged.connect(UpdateBossHealthBar)
 	ShowBossHealthBar()
 	if TrackedBoss.get("MaxHealth") != null:
-		UpdateBossHealthBar(TrackedBoss.Health, TrackedBoss.MaxHealth)
+		UpdateBossHealthBar(TrackedBoss.Health, TrackedBoss.MaxHealth * TrackedBoss.MaxHealthMult)
 
 func OnBossDefeated() -> void:
 	TrackedBoss = null

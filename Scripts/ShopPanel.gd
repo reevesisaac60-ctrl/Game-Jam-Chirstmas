@@ -27,6 +27,13 @@ func AddItem(ItemDataParam : ItemData) -> void:
 	Item.position = Vector2(225.0, 120.0)
 	Item.scale = Vector2(5.0, 5.0)
 	
+func RemoveItem() -> void:
+	Item.queue_free()
+	Contents = null
+	InfoLabel.text = ""
+	CostLabel.text = ""
+	ItemIcon.texture = null
+	
 # Try to display item and item info next :)
 
 func OnPurchaseButtonPressed() -> void:

@@ -14,8 +14,10 @@ var PlayerHonour : float
 
 var GreenRobeData : ItemData = preload("res://Resources/ItemData/GreenRobeData.tres")
 var StockingData : ItemData = preload("res://Resources/ItemData/Stocking.tres")
+var SchnappsData : ItemData = preload("res://Resources/ItemData/Schnapps.tres")
+var ShovelData : ItemData = preload("res://Resources/ItemData/Shovel.tres")
 
-var ItemDatas = [GreenRobeData, StockingData]
+var ItemDatas = [GreenRobeData, StockingData, SchnappsData, ShovelData]
 
 func _ready() -> void:
 	for PanelNode in range(0 , 3):
@@ -57,6 +59,7 @@ func HandleItemPurchasing(PurchasedItemData) -> void:
 	print("pir: ", PurchasedItemData)
 	if PlayerHonour >= PurchasedItemData.Cost:
 		ItemAddedToInventory.emit(PurchasedItemData)
+		RerollShop()
 	else:
 		DisplayInsufficientHonour()
 		
@@ -66,7 +69,12 @@ func DisplayInsufficientHonour() -> void:
 	await WarningTimer.timeout
 	ErrorLabel.text = ""
 
-	
+func RerollShop():
+	ShopPanel.RemoveItem()
+	ShopPanel2.RemoveItem()
+	ShopPanel3.RemoveItem()
+	for PanelNode in range(0 , 3):
+		AddItemToShop(RollForItemInShop())
 
 # Next things to do: Call function three times to add unique items to shop, in shop panel move item sprite to desired position and display and hold desired data
 	

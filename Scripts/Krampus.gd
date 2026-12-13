@@ -26,6 +26,8 @@ signal HealthChanged(CurrentHealth, MaxHealthValue)
 @export var ProjectileScene : PackedScene
 @export var ScaleMultiplier : float = 2.5
 
+var MaxHealthMultAssigned : bool
+var MaxHealthMult : float = 1.00
 var Health : float = 2000.0
 var Target : CharacterBody2D
 var IsDead : bool = false
@@ -37,6 +39,10 @@ var MovementVelocity : Vector2 = Vector2.ZERO
 var WanderTimer : float = 0.0
 var WanderDirection : Vector2 = Vector2.ZERO
 
+var PlayerNode : CharacterBody2D
+var PlayerFound : bool
+
+
 func _ready() -> void:
 	scale = Vector2(ScaleMultiplier, ScaleMultiplier)
 	Health = MaxHealth
@@ -44,6 +50,10 @@ func _ready() -> void:
 	add_to_group("Boss")
 	FindPlayer()
 	HealthChanged.emit(Health, MaxHealth)
+	while not MaxHealthMultAssigned:
+		if PlayerFound:
+			PlayerNode.SchnappsCountChanged.connect(CalculateBossMaxHealth)
+	Health = MaxHealth * MaxHealthMult
 
 func _physics_process(Delta : float) -> void:
 	if IsDead:
@@ -57,11 +67,14 @@ func _physics_process(Delta : float) -> void:
 	HandleThrowing(Delta)
 
 func FindPlayer() -> void:
-	var PlayerNode := get_tree().get_first_node_in_group("Player")
+	PlayerNode = get_tree().get_first_node_in_group("Player")
 	if PlayerNode is CharacterBody2D:
 		Target = PlayerNode
+		PlayerFound = true
 	else:
 		Target = null
+	
+	
 
 func HandleMovement(Delta : float) -> void:
 	var Direction : Vector2 = Vector2.ZERO
@@ -135,3 +148,7 @@ func Die() -> void:
 	remove_from_group("Boss")
 	EnemyKilled.emit(MoneyDropped, HonourDropped)
 	queue_free()
+	
+func CalculateBossMaxHealth(PlayerSchnappsCount : int):
+	MaxHealthMult = MaxHealth * pow(0.9, PlayerSchnappsCount)
+	MaxHealthMultAssigned = true
