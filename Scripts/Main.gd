@@ -43,6 +43,7 @@ func ChangeWave(NewWave : int) -> void:
 	CurrentSpawnInterval = WaveData.GetSpawnInterval(NewWave)
 	SpawnCountdown = 0.0
 	WaveChanged.emit(NewWave)
+	
 	if NewWave > 0 and NewWave % 10 == 0:
 		BossWavePending = true
 		CallDeferredSpawnBoss()
@@ -54,14 +55,19 @@ func CallDeferredSpawnBoss() -> void:
 func SpawnKrampusBoss() -> void:
 	if not BossWavePending:
 		return
+		
 	BossWavePending = false
+	
 	var BossInstance = KrampusScene.instantiate()
+	
 	if BossInstance == null:
 		return
+		
 	var HealthScale : float = WaveData.GetHealthMultiplier(Wave)
 	BossInstance.MaxHealth = BossInstance.MaxHealth * HealthScale * 1.5
 	BossInstance.Health = BossInstance.MaxHealth
 	BossInstance.Damage = BossInstance.Damage * WaveData.GetDamageMultiplier(Wave)
+	
 	var SpawnPosition : Vector2 = EnemySpawn.GetRandomSpawnPosition()
 	add_child(BossInstance)
 	BossInstance.global_position = SpawnPosition
@@ -78,9 +84,12 @@ func OnBossKilled(_MoneyReward : float, _HonourReward : float) -> void:
 func HandleSpawning(Delta : float) -> void:
 	if EnemiesToSpawn <= 0:
 		return
+	
 	SpawnCountdown -= Delta
+	
 	if SpawnCountdown > 0.0:
 		return
+	
 	EnemySpawn.SpawnEnemy()
 	EnemiesToSpawn -= 1
 	SpawnCountdown = randf_range(CurrentSpawnInterval * 0.5, CurrentSpawnInterval * 1.5)
@@ -88,9 +97,11 @@ func HandleSpawning(Delta : float) -> void:
 func MakeEnemyChild(PositionX : float, PositionY : float) -> void:
 	var Enemy = SnowmanScene.instantiate()
 	var ChosenData : EnemyData = WaveData.GetEnemyDataForWave(Wave)
+	
 	Enemy.ApplyEnemyData(ChosenData)
 	Enemy.ApplyWaveScaling(Wave)
 	add_child(Enemy)
+	
 	Enemy.global_position.x = PositionX
 	Enemy.global_position.y = PositionY
 	Enemy.EnemyKilled.connect(CheckWaveDone)
@@ -99,8 +110,10 @@ func MakeEnemyChild(PositionX : float, PositionY : float) -> void:
 func CheckWaveDone(_MoneyReward : float, _HonourReward : float) -> void:
 	if not WaveActive or EnemiesToSpawn > 0:
 		return
+	
 	if not get_tree().get_nodes_in_group("Enemies").is_empty():
 		return
+	
 	WaveActive = false
 	WaveCleared.emit(Wave)
 	PlayerNode.UINode.ShopInterface.Open(Wave)
