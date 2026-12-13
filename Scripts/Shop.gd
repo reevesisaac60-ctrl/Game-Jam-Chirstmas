@@ -16,20 +16,18 @@ func Open(ClearedWave : int = 0) -> void:
 	else:
 		TitleLabel.text = "Shop"
 	visible = true
-	get_tree().paused = true
-	
+	get_tree().paused = true	
 
 func Close() -> void:
 	visible = false
 	get_tree().paused = false
-
+	
 func OnNextWavePressed() -> void:
 	Close()
 	NextWaveRequested.emit()
 
 func OnStatsShopPressed() -> void:
 	StatsShopTriggered.emit()
-
 
 func OnItemShopPressed() -> void:
 	ItemShopTriggered.emit()

@@ -44,16 +44,15 @@ var ThrowTimer : float = 0.0
 var Alive : bool = true
 var IsHealing : bool = false
 var IsCollectingSnowballs : bool = false
-
 var Inventory = []
 var ArmourItem : ItemData
-
+var MainScene
 
 func _ready() -> void:
 	Health = MaxHealth
 	Snowballs = SnowballCapacity
 	ItemShop.ItemAddedToInventory.connect(AddItemToInventory)
-
+	
 func _unhandled_input(_Event) -> void:
 	if Input.is_action_just_pressed("GatherSnow") and Snowballs != SnowballCapacity:
 		var SnowballPickUpTimer = get_tree().create_timer(SnowballPickupTime)
@@ -149,8 +148,27 @@ func HandleHealthRegeneration() -> void:
 func AddItemToInventory(AddedItemData : ItemData) -> void:
 	Inventory.append(AddedItemData)
 	InventoryScene.UpdateInventoryLabel(Inventory)
+	Honour -= AddedItemData.Cost
 	if AddedItemData.Armour and AddedItemData.ArmourProvided > (1 - DamageTakenMultAfterArmourItem):
 		ArmourItem = AddedItemData
 		DamageTakenMultAfterArmourItem = 1.0 - AddedItemData.ArmourProvided
+		print(DamageTakenMultAfterArmourItem)
 		UINode.StatsShop.CalculatePlayerStats()
-		
+	if AddedItemData.ItemCategory == "Storage":
+		UpdateSnowballCapacity(AddedItemData.Capacity)
+	MainScene.HonourChanged.emit(Honour)
+	
+func SetMainScene(NewMainScene) -> void:
+	MainScene = NewMainScene
+	
+func CheckForStockings() -> int:
+	print("Checking for stockings")
+	var StockingsFound : int = 0
+	for Item in Inventory:
+		if Item.ItemName == "Stocking":
+			StockingsFound += 1
+	return StockingsFound
+	
+func UpdateSnowballCapacity(CapacityPer : int) -> void:
+	SnowballCapacity = 10 + CheckForStockings() * CapacityPer
+	UINode.UpdateSnowballsLabel(Snowballs, SnowballCapacity)

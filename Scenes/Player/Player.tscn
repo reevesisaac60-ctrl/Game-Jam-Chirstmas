@@ -31,10 +31,10 @@ font = ExtResource("4_4wape")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_epg6k"]
 shader = ExtResource("10_i5acl")
-shader_parameter/ShadowColor = Color(0.08, 0.05, 0.15, 0.55)
-shader_parameter/ShadowSize = Vector2(0.32, 0.09)
-shader_parameter/ShadowOffset = Vector2(0, 0.37)
-shader_parameter/EdgeSoftness = 0.0
+shader_parameter/shadow_color = Color(0.08, 0.05, 0.15, 0.55)
+shader_parameter/shadow_size = Vector2(0.32, 0.09)
+shader_parameter/shadow_offset = Vector2(0, 0.37)
+shader_parameter/edge_softness = 0.008
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ude3g"]
 animations = [{
@@ -51,9 +51,11 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=620098553 groups=["Player"]]
+process_mode = 1
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 SnowballScene = ExtResource("2_h54ih")
+Honour = 1000.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525282294]
 position = Vector2(-1.5, 2)
@@ -92,6 +94,7 @@ vertical_alignment = 1
 [node name="ShopInterface" parent="UI" unique_id=2046623759 instance=ExtResource("5_jmcll")]
 
 [node name="StatsShop" parent="UI" unique_id=479131479 instance=ExtResource("7_825xp")]
+process_mode = 2
 visible = false
 
 [node name="MoneyLabel" type="Label" parent="UI" unique_id=1752837423]
@@ -103,6 +106,7 @@ label_settings = SubResource("LabelSettings_825xp")
 [node name="GameOver" parent="UI" unique_id=1865787458 instance=ExtResource("8_gameover")]
 
 [node name="ItemShop" parent="UI" unique_id=1823517494 instance=ExtResource("9_0kmp4")]
+process_mode = 2
 visible = false
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=210252707]
@@ -200,6 +204,7 @@ text = "Item"
 label_settings = SubResource("LabelSettings_0kmp4")
 
 [node name="Inventory" parent="UI" unique_id=338816539 instance=ExtResource("10_epg6k")]
+process_mode = 0
 visible = false
 
 [node name="BossHealthBar" type="ProgressBar" parent="UI" unique_id=1830380036]

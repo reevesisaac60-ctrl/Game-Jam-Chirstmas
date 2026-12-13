@@ -29,12 +29,16 @@ func _ready() -> void:
 	PlayerNode.UINode.ShopInterface.NextWaveRequested.connect(OnNextWaveRequested)
 	ChangeWave(0)
 	PlayerNode.UINode.ShopInterface.Open(0)
+	PlayerNode.SetMainScene(self)
+	HonourChanged.emit(1000)
 
 func _physics_process(Delta : float) -> void:
 	HandleSpawning(Delta)
 
 func ChangeWave(NewWave : int) -> void:
 	PlayerNode.Health = PlayerNode.MaxHealth
+	PlayerNode.Snowballs = PlayerNode.SnowballCapacity
+	PlayerNode.UINode.UpdateSnowballsLabel(PlayerNode.Snowballs, PlayerNode.SnowballCapacity)
 	Wave = NewWave
 	WaveActive = true
 	ActiveBoss = null

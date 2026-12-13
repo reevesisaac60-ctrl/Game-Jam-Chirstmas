@@ -11,7 +11,7 @@ var BaseItem : PackedScene = preload("res://Scenes/Game/BaseItem.tscn")
 
 var Item
 
-func AddItem(ItemDataParam : ItemData):
+func AddItem(ItemDataParam : ItemData) -> void:
 	print(ItemDataParam)
 	Item = BaseItem.instantiate()
 	add_child(Item)
@@ -28,7 +28,6 @@ func AddItem(ItemDataParam : ItemData):
 	Item.scale = Vector2(5.0, 5.0)
 	
 # Try to display item and item info next :)
-
 
 func OnPurchaseButtonPressed() -> void:
 	if Item:

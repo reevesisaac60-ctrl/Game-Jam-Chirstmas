@@ -15,7 +15,6 @@ func _unhandled_input(_Event) -> void:
 	if Input.is_action_just_pressed("OpenInventory"):
 		if not IsOpen and not get_tree().paused:
 			Open()
-			
 
 func Open() -> void:
 	visible = true
@@ -27,7 +26,5 @@ func Close() -> void:
 	IsOpen = false
 	get_tree().paused = false
 	
-
-
 func OnButtonPressed() -> void:
 	Close()

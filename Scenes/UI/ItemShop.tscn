@@ -72,6 +72,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ExitButton" type="Button" parent="." unique_id=12915852]
+process_mode = 2
 layout_mode = 0
 offset_right = 120.0
 offset_bottom = 77.0
@@ -85,4 +86,4 @@ label_settings = SubResource("LabelSettings_ill8x")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[connection signal="pressed" from="ExitButton" to="." method="OnExitButtonPressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

@@ -17,12 +17,12 @@ var StockingData : ItemData = preload("res://Resources/ItemData/Stocking.tres")
 
 var ItemDatas = [GreenRobeData, StockingData]
 
-func _ready():
+func _ready() -> void:
 	for PanelNode in range(0 , 3):
 		AddItemToShop(RollForItemInShop())
 	ShopPanel.AttemptedItemPurchase.connect(HandleItemPurchasing)
 	ShopPanel2.AttemptedItemPurchase.connect(HandleItemPurchasing)
-	ShopPanel3.AttemptedItemPurchase.connect(HandleItemPurchasing)
+	ShopPanel3.AttemptedItemPurchase.connect(HandleItemPurchasing)	
 	
 
 func UpdateHonourLabel(NewHonour : float) -> void:
@@ -35,15 +35,14 @@ func Open() -> void:
 func Close() -> void:
 	visible = false
 
-func SetMainScene(MainNode):
+func SetMainScene(MainNode) -> void:
 	MainScene = MainNode
 	MainScene.HonourChanged.connect(UpdateHonourLabel)
 
+func _on_exit_button_pressed() -> void:
+	visible = false
 
-func OnExitButtonPressed() -> void:
-	Close()
-
-func AddItemToShop(ItemDataParam : ItemData):
+func AddItemToShop(ItemDataParam : ItemData) -> void:
 	if ShopPanel.Contents == null:
 		ShopPanel.AddItem(ItemDataParam)
 	elif ShopPanel2.Contents == null:
@@ -54,14 +53,14 @@ func AddItemToShop(ItemDataParam : ItemData):
 func RollForItemInShop() -> ItemData:
 	return ItemDatas[randi_range(0, ItemDatas.size() - 1)]
 	
-func HandleItemPurchasing(PurchasedItemData):
+func HandleItemPurchasing(PurchasedItemData) -> void:
 	print("pir: ", PurchasedItemData)
 	if PlayerHonour >= PurchasedItemData.Cost:
 		ItemAddedToInventory.emit(PurchasedItemData)
 	else:
 		DisplayInsufficientHonour()
 		
-func DisplayInsufficientHonour():
+func DisplayInsufficientHonour() -> void:
 	var WarningTimer = get_tree().create_timer(1.2)
 	ErrorLabel.text = "You don't have enough honour for that!"
 	await WarningTimer.timeout
