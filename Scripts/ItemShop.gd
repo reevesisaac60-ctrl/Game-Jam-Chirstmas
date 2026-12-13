@@ -17,7 +17,7 @@ var StockingData : ItemData = preload("res://Resources/ItemData/Stocking.tres")
 var SchnappsData : ItemData = preload("res://Resources/ItemData/Schnapps.tres")
 var ShovelData : ItemData = preload("res://Resources/ItemData/Shovel.tres")
 
-var ItemDatas = [GreenRobeData, StockingData, SchnappsData, ShovelData]
+var ItemDatas = [GreenRobeData, StockingData, ShovelData]
 
 func _ready() -> void:
 	for PanelNode in range(0 , 3):

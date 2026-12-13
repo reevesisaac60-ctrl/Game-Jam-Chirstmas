@@ -52,7 +52,7 @@ func OnBossSpawned(BossNode : Node) -> void:
 		TrackedBoss.HealthChanged.connect(UpdateBossHealthBar)
 	ShowBossHealthBar()
 	if TrackedBoss.get("MaxHealth") != null:
-		UpdateBossHealthBar(TrackedBoss.Health, TrackedBoss.MaxHealth * TrackedBoss.MaxHealthMult)
+		UpdateBossHealthBar(TrackedBoss.Health, TrackedBoss.MaxHealth)
 
 func OnBossDefeated() -> void:
 	TrackedBoss = null

@@ -3,7 +3,6 @@ class_name Player
 
 signal HealthChanged(NewHealth)
 signal Died
-signal SchnappsCountChanged(SchnappsAmount : int)
 
 @export_category("Movement")
 @export var MovementSpeed : float = 120.0
@@ -28,7 +27,7 @@ signal SchnappsCountChanged(SchnappsAmount : int)
 @export var SnowballCapacity : int = 10
 @export var Snowballs : int 
 @export var SnowballPickupTime : float = 1.0
-@export var SchnappsCount : int
+
 
 
 @export_category("Currency")
@@ -160,9 +159,7 @@ func AddItemToInventory(AddedItemData : ItemData) -> void:
 		UINode.StatsShop.CalculatePlayerStats()
 	if AddedItemData.ItemCategory == "Storage":
 		UpdateSnowballCapacity(AddedItemData.Capacity)
-	if AddedItemData.ItemName == "Schnapps":
-		CalculateSchnappsCount()
-		SchnappsCountChanged.emit(SchnappsCount)
+	
 	if AddedItemData.UniqueStatName == "ShovelSpeed":
 		SnowballPickupTime = AddedItemData.UniqueStatAmount
 		
@@ -183,10 +180,6 @@ func UpdateSnowballCapacity(CapacityPer : int) -> void:
 	SnowballCapacity = 10 + CheckForStockings() * CapacityPer
 	UINode.UpdateSnowballsLabel(Snowballs, SnowballCapacity)
 	
-func CalculateSchnappsCount() -> void:
-	SchnappsCount = 0
-	for Item in Inventory:
-		if Item.ItemName == "Schnapps":
-			SchnappsCount += 1
+
 	
 	

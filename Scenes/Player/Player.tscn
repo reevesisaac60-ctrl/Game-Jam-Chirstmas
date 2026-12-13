@@ -19,12 +19,16 @@ size = Vector2(11, 16)
 
 [sub_resource type="LabelSettings" id="LabelSettings_c6dyv"]
 font = ExtResource("4_4wape")
+font_color = Color(0.29803923, 0.29803923, 0.29803923, 1)
+outline_color = Color(0.29954746, 0.29954746, 0.29954743, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_t26db"]
 font = ExtResource("4_4wape")
+outline_color = Color(0.29803923, 0.29803923, 0.29803923, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_825xp"]
 font = ExtResource("4_4wape")
+font_color = Color(0.29803923, 0.29803923, 0.29803923, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_0kmp4"]
 font = ExtResource("4_4wape")
@@ -55,7 +59,6 @@ process_mode = 1
 collision_layer = 2
 script = ExtResource("1_ft8w5")
 SnowballScene = ExtResource("2_h54ih")
-Honour = 1000.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525282294]
 position = Vector2(-1.5, 2)
@@ -63,7 +66,10 @@ shape = SubResource("RectangleShape2D_dwon2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1624454408]
 zoom = Vector2(3.335, 3.335)
-limit_enabled = false
+limit_left = -688
+limit_top = -496
+limit_right = 640
+limit_bottom = 480
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=633773842]
 script = ExtResource("4_ude3g")

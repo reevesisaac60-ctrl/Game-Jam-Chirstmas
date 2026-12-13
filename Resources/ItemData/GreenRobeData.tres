@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dch42jlnx4sq6"]
 
-[ext_resource type="Texture2D" uid="uid://b3fbamvemtiav" path="res://Assets/Shovel.png" id="1_4rumt"]
+[ext_resource type="Texture2D" uid="uid://bdlnw2ondh50g" path="res://Assets/Santas_Green_Robe.png" id="1_4rumt"]
 [ext_resource type="Script" uid="uid://bp2qfpqbm2nxj" path="res://Scripts/ItemData.gd" id="1_x1ium"]
 
 [resource]
